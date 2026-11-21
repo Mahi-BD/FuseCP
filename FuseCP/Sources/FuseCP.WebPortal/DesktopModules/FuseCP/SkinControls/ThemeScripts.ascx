@@ -70,8 +70,9 @@
       disabledControls.push(control);
       control.disabled = true;
       control.setAttribute('aria-disabled', 'true');
-      if ((control.className || '').indexOf('disabled') < 0) {
-        control.className = (control.className || '') + ' disabled';
+      if (!control.classList.contains('disabled')) {
+        control.classList.add('disabled');
+        control.setAttribute('data-busy-added-class', 'true');
       }
     }
 
@@ -90,6 +91,11 @@
         if (!control) continue;
         control.disabled = false;
         control.removeAttribute('aria-disabled');
+        // Only remove the class we added; controls that were disabled by the page stay disabled.
+        if (control.getAttribute('data-busy-added-class') === 'true') {
+          control.classList.remove('disabled');
+          control.removeAttribute('data-busy-added-class');
+        }
       }
       disabledControls = [];
     }

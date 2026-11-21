@@ -1780,7 +1780,7 @@ html body hr { border-color: var(--fcp-border); opacity: 1; }
 
 html body ul.LinksList {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
     gap: 8px;
     padding: 0;
     list-style: none;
@@ -1810,8 +1810,8 @@ html body ul.LinksList {
 html body .Gauge, html body .QuotaGauge { border-radius: 999px; overflow: hidden; }
 
 // Images that should never overflow
-html body .fcp-content img { max-width: 100%; height: auto; }
-html body .fcp-content img[width], html body .fcp-content img[style*="width"] { height: auto; }
+html body .fcp-content img { max-width: 100%; }
+html body .fcp-content img:not([height]):not([style*="height"]) { height: auto; }
 
 // Wide pre/code blocks scroll instead of stretching the page
 html body .fcp-content pre { max-width: 100%; overflow-x: auto; }
@@ -1832,7 +1832,7 @@ html body .fcp-content pre { max-width: 100%; overflow-x: auto; }
 
     // Form layout tables stack label above field
     // layout tables = no <thead>, not inside a data grid, not a calendar/divider
-    html body .card table:not(:has(> thead)):not(.Shevron):not(.AspNet-GridView):not(.NormalGridView table):not(.LightGridView table):not(.AspNet-GridView table):not([id*="gv"]):not([id*="Grid"]):not(.ui-datepicker-calendar):not(.ajax__calendar table):not(.calendar):not(.fcp-keep-table),
+    html body .card table:not(:has(> thead)):not(.Shevron):not(.AspNet-GridView):not(.NormalGridView table):not(.LightGridView table):not(.AspNet-GridView table):not([id*="gv"]):not([id*="Grid"]):not(.ui-datepicker-calendar):not(.ajax__calendar table):not(.calendar):not(.fcp-keep-table):not(.ajax__validatorcallout_popup_table):not([title="Calendar"]),
     html body .FormBody table:not(:has(> thead)):not(.AspNet-GridView):not(.Shevron) {
         &, > tbody, > tbody > tr, > tr { display: block; width: 100% !important; }
         > tbody > tr > td, > tr > td {
@@ -1872,7 +1872,12 @@ html body .fcp-content pre { max-width: 100%; overflow-x: auto; }
     #Breadcrumb .CurrentNode .Huge, #Breadcrumb .CurrentNode a.Huge { font-size: 1.1875rem !important; }
 
     html body ul.LinksList { grid-template-columns: 1fr; }
-    html body table.Shevron td:first-child, html body table.Shevron td.text-nowrap { white-space: normal !important; }
+    // section dividers: title keeps one line unless it truly does not fit
+    html body table.Shevron, html body table.Shevron > tbody { display: block; width: 100%; }
+    html body table.Shevron > tbody > tr { display: flex; align-items: center; width: 100%; }
+    html body table.Shevron td:first-child, html body table.Shevron td.text-nowrap { flex: 0 1 auto; white-space: normal !important; }
+    html body table.Shevron td.ShevronLine { flex: 1 1 24px; width: auto; min-width: 24px; }
+    html body table.Shevron td:last-child { flex: 0 0 auto; }
 }
 
 // Grids on phones: legacy JS adds data-label attributes; render rows as cards
@@ -2066,5 +2071,163 @@ html body table[title="Calendar"] {
         background: var(--fcp-accent) !important;
         color: #fff !important;
         font-weight: 600;
+    }
+}
+
+// ---------------------------------------------------------------- Gauge (UserControls/Gauge.ascx) ----
+// The legacy gauge is drawn with stretched GIFs; hide the bitmap and paint a rounded bar instead.
+html body img[src*="gauge_left"], html body img[src*="gauge_right"] { display: none !important; }
+html body img[src*="gauge_green"], html body img[src*="gauge_yellow"], html body img[src*="gauge_red"], html body img[src*="gauge_bkg"] {
+    height: 8px !important;
+    max-width: none !important;
+    vertical-align: middle;
+    object-position: -99999px 0;
+    margin: 0 !important;
+}
+html body img[src*="gauge_bkg"] { background: var(--fcp-surface-h); border-radius: 0 999px 999px 0; }
+html body img[src*="gauge_green"]  { background: #16a34a; border-radius: 999px 0 0 999px; }
+html body img[src*="gauge_yellow"] { background: #f59e0b; border-radius: 999px 0 0 999px; }
+html body img[src*="gauge_red"]    { background: #dc2626; border-radius: 999px 0 0 999px; }
+html body img[src*="gauge_left"] + img[width="0"] + img[src*="gauge_bkg"] { border-radius: 999px; }
+
+// ---------------------------------------------------------------- RTL (Arabic etc.) ----
+// Default.aspx sets dir="RTL" on <html> for right-to-left cultures.
+html[dir="rtl"], html[dir="RTL"] {
+    .fcp-topbar { padding: 0 12px 0 16px; }
+    .fcp-topbar-search { margin: 0 8px 0 auto; }
+    .fcp-topbar-actions { margin-left: 0; margin-right: auto; }
+    .fcp-topbar .fcp-global-search input.form-control[type="text"] { padding: 0 40px 0 14px !important; }
+    .fcp-topbar .fcp-global-search .d-flex { left: auto; right: 0; }
+    .fcp-user .dropdown-menu { right: auto; left: 0; }
+    .fcp-user-btn { padding: 0 4px 0 8px; margin-left: 0; margin-right: 4px; }
+
+    .fcp-sidebar { left: auto; right: 0; border-right: 0; border-left: 1px solid rgba(0, 0, 0, .04); }
+    .fcp-main { margin-left: 0; margin-right: @fcp-sidebar-w; transition: margin-right .2s ease; }
+    .fcp-sidebar-foot { justify-content: flex-start; }
+    .fcp-sidebar-foot .bi { transform: rotate(180deg); }
+
+    .fcp-sidebar ul.main-menu li.has-submenu > a.submenu-toggle::after { margin-left: 0 !important; margin-right: auto !important; transform: rotate(90deg); }
+    .fcp-sidebar ul.main-menu li.has-submenu.active > a.submenu-toggle::after { transform: rotate(0); }
+    .fcp-sidebar ul.main-menu li.active:not(.has-submenu) > a::before,
+    .fcp-sidebar ul.main-menu li > a.active::before { left: auto; right: -12px; border-radius: 3px 0 0 3px; }
+    .fcp-sidebar ul.main-menu ul.sub-menu > li > a { margin-left: 12px !important; margin-right: 44px !important; }
+    .fcp-sidebar ul.main-menu ul.sub-menu ul.sub-menu > li > a { margin-left: 12px !important; margin-right: 64px !important; }
+    .fcp-sidebar ul.main-menu ul.sub-menu ul.sub-menu ul.sub-menu > li > a { margin-right: 80px !important; }
+    .fcp-sidebar ul.main-menu ul.sub-menu ul.sub-menu::before { left: auto; right: 56px; }
+    .fcp-sidebar ul.main-menu ul.sub-menu > li.active:not(.has-submenu) > a::before,
+    .fcp-sidebar ul.main-menu ul.sub-menu > li > a.active::before { left: auto; right: -10px; }
+
+    .fcp-crumb-sep { transform: scaleX(-1); }
+    .fcp-footer .row > .Version { margin-left: 0; margin-right: auto; text-align: left; }
+    html body .card-footer, html body .FormFooter, html body .FormFooterClean { justify-content: flex-start; text-align: left; }
+    html body .FormButtonsBar > .Right, html body .FormButtonsBar > .right { margin-left: 0; margin-right: auto; }
+    html body ul.LinksList > li a::after { content: "\F284"; margin-left: 0; margin-right: auto; }
+    html body table.Shevron td:first-child { padding-right: 0 !important; padding-left: 12px !important; }
+    html body [class^="FormLabel"], html body [class*=" FormLabel"] { padding-right: 0; padding-left: 16px; }
+    html body .AspNet-GridView > table > thead > tr > th, html body table.table > thead > tr > th { text-align: right; }
+    html body input[type="checkbox"]:not(.form-check-input):not([data-toggle]), html body input[type="radio"]:not(.form-check-input) { margin: 0 0 0 6px; }
+    html body select:not([multiple]):not([size]), html body .form-select { padding-right: 12px; padding-left: 34px; background-position: left 11px center; }
+}
+
+@media (min-width: 992px) {
+    html[dir="rtl"].fcp-nav-collapsed .fcp-main, html[dir="RTL"].fcp-nav-collapsed .fcp-main { margin-right: @fcp-rail-w; margin-left: 0; }
+    html[dir="rtl"].fcp-nav-collapsed .fcp-sidebar-foot .bi, html[dir="RTL"].fcp-nav-collapsed .fcp-sidebar-foot .bi { transform: none; }
+}
+
+@media (max-width: @fcp-bp-drawer) {
+    html[dir="rtl"] .fcp-sidebar, html[dir="RTL"] .fcp-sidebar { transform: translateX(100%); }
+    html[dir="rtl"].fcp-nav-open .fcp-sidebar, html[dir="RTL"].fcp-nav-open .fcp-sidebar { transform: translateX(0); }
+    html[dir="rtl"] .fcp-main, html[dir="RTL"] .fcp-main { margin-right: 0; }
+}
+
+@media (max-width: @fcp-bp-phone) {
+    html[dir="rtl"] .fcp-footer .row > .Version, html[dir="RTL"] .fcp-footer .row > .Version { margin-right: 0; text-align: right; }
+}
+
+// Full-colour legacy module icons: keep their own colours (the accent tint would flatten them to a silhouette)
+html body .card > .card-header > .card-title > img[src*="/SfB_federationdomains_48.png"],
+html body .card > .card-header > .card-title > img[src*="/SfB_phonenumbers_48.png"],
+html body .card > .card-header > .card-title > img[src*="/SfB_userplans_48.png"],
+html body .card > .card-header > .card-title > img[src*="/SfB_users_48.png"],
+html body .card > .card-header > .card-title > img[src*="/deleted_user_48.png"],
+html body .card > .card-header > .card-title > img[src*="/file_48.png"],
+html body .card > .card-header > .card-title > img[src*="/sphere_close_48.png"],
+html body .card > .card-header > .card-title > img[src*="/sphere_config_48.png"],
+html body .card > .card-header > .card-title > img[src*="/sphere_info_48.png"],
+html body .card > .card-header > .card-title > img[src*="/sphere_star_48.png"],
+html body .card > .card-header > .card-title > img[src*="/sphere_write_48.png"],
+html body .card > .card-header > .card-title > img[src*="/sphere_zoom_48.png"],
+html body .card > .card-header > .card-title > img[src*="/user_zoom_48.png"],
+html body .card > .card-header > .card-title > img[src*="/vlan_48.png"],
+html body .card > .card-header > .card-title > img[src*="/vps2012_48.png"],
+html body .card > .card-header > .card-title > img[src*="/vps_48.png"],
+html body .card > .card-header > .card-title > img[src*="/vpsforpc_48.png"] {
+    filter: none !important;
+    padding: 5px;
+}
+
+// jQuery UI's live region sits at left:-10000px, which widens the page in RTL. Use a clip-based hide instead.
+html body .ui-helper-hidden-accessible {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    overflow: hidden !important;
+    clip: rect(0 0 0 0) !important;
+    clip-path: inset(50%) !important;
+    white-space: nowrap !important;
+}
+html[dir="rtl"] body .card > .card-header > .card-title::before,
+html[dir="RTL"] body .card > .card-header > .card-title::before { left: auto; right: 0; }
+
+// Logo: the navy "FUSE" word needs a lift on dark top bars
+html.dark-theme .fcp-brand img { filter: brightness(1.7) saturate(1.15); }
+@media (prefers-color-scheme: dark) {
+    html:not(.light-theme):not(.dark-theme):not(.semi-dark):not(.minimal-theme) .fcp-brand img { filter: brightness(1.7) saturate(1.15); }
+}
+
+// ---------------------------------------------------------------- AjaxControlToolkit ValidatorCallout ----
+html body table.ajax__validatorcallout_popup_table {
+    width: auto !important;
+    max-width: 320px;
+    border: 0 !important;
+    border-collapse: separate !important;
+    background: transparent !important;
+    td { border: 0 !important; background: transparent !important; padding: 0 !important; }
+    .ajax__validatorcallout_callout_cell, .ajax__validatorcallout_icon_cell { display: none !important; }
+    .ajax__validatorcallout_error_message_cell {
+        padding: 8px 10px 8px 12px !important;
+        border: 1px solid rgba(217, 45, 32, .3) !important;
+        border-right: 0 !important;
+        border-radius: 8px 0 0 8px;
+        background: var(--fcp-danger-soft) !important;
+        color: var(--fcp-danger-text) !important;
+        font-family: @fcp-font !important;
+        font-size: .8125rem !important;
+        font-weight: 500;
+        box-shadow: var(--fcp-shadow);
+    }
+    .ajax__validatorcallout_close_button_cell {
+        padding: 8px 10px !important;
+        border: 1px solid rgba(217, 45, 32, .3) !important;
+        border-left: 0 !important;
+        border-radius: 0 8px 8px 0;
+        background: var(--fcp-danger-soft) !important;
+        vertical-align: middle;
+        .ajax__validatorcallout_innerdiv { border: 0 !important; padding: 0 !important; background: none !important; color: var(--fcp-danger-text); cursor: pointer; }
+        img { opacity: .7; }
+    }
+}
+
+@media (max-width: 767.98px) {
+    // The toolkit positions the callout to the right of the field; keep it on screen under the field instead.
+    html body table.ajax__validatorcallout_popup_table {
+        left: 12px !important;
+        max-width: calc(100% - 24px);
+        transform: translateY(44px); // below the field it describes, not on top of it
     }
 }

@@ -222,3 +222,26 @@ Keep using:
 - Add a repeatable scan script for:
 `legacy button/icon patterns`, `actionable old HTML attrs`, `width backlog excluding popup strings`, `inline script duplication candidates`.
 - Completed via `FuseCP/Tools/run-gui-modernization-guards.ps1`.
+
+## Modern UI Layer (2026-11)
+
+The portal look-and-feel is owned by a single layer on top of the legacy theme. Edit these files, not the legacy rules:
+
+| File | Role |
+| ---- | ---- |
+| `App_Themes/Default/Styles/modern.less` | Design tokens (light/dark), application shell, all shared components. Imported **last** by `defaultTheme.less`, compiled into `main.css`. |
+| `App_Themes/Default/js/fcp-shell.js` | Shell behaviour: sidebar drawer (< 992 px) and collapsible icon rail (desktop, persisted in `localStorage`), theme switch (`UserThemeMode` cookie), mobile search, user menu, breadcrumb chevrons, neutral Cancel/Back buttons, card-style grid rows on phones (re-applied after UpdatePanel refreshes). |
+| `App_Skins/Default/*.ascx` | One shared shell template (`.fcp-app` > `.fcp-topbar` / `.fcp-sidebar` / `.fcp-main`). Keep all six skins identical apart from their control IDs and ScriptManager options. |
+| `DesktopModules/FuseCP/SkinControls/SignedInUser.ascx` | Avatar user menu (account, theme, sign out). |
+| `App_Themes/Default/fonts/inter/` | Inter variable font, self-hosted (SIL OFL 1.1, licence in `OFL.txt`). |
+
+Rules:
+
+1. Colours come from the `--fcp-*` tokens. The Appearance page palettes still override them via inline `html` styles; do not hard-code colours in module markup.
+2. Breakpoints: drawer below `992px`, stacked forms below `768px`, card-style grid rows below `576px`.
+3. Layout tables (no `<thead>`) inside cards stack label-above-field on phones automatically. Add `fcp-keep-table` to a table that must keep its columns.
+4. Data grids (`NormalGridView`, `LightGridView`, `AspNet-GridView`) get `data-label` attributes from `fcp-shell.js`; do not remove the header row.
+5. RTL cultures (`dir="RTL"`) mirror the shell; test Arabic after layout changes.
+6. Compile with `npm run build:css` in `Styles/` (on Linux the `menus.less` import needs a case-insensitive file system or a `menus.less` symlink).
+
+Verification used for the redesign: a Playwright crawl of every menu-reachable page plus every Create/Add form at 1366 px and 390 px, asserting no horizontal page overflow on phones and reviewing light, dark and Arabic screenshots.
