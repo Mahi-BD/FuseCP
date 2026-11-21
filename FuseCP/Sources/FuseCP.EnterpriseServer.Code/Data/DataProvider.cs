@@ -9795,7 +9795,7 @@ namespace FuseCP.EnterpriseServer
 							p.Property.PropertyValue
 						})
 						.Where(p => p.PropertyName == "RamSize" && p.ParentPackageId == packageId);
-					if (isCore) result = ps.Sum(p => (int?)Convert.ToInt32(p.PropertyValue)) ?? 0;
+					if (isCore) result = ps.Select(p => p.PropertyValue).AsEnumerable().Sum(v => (int?)Convert.ToInt32(v)) ?? 0;
 					else result = ps
 							.Select(p => p.PropertyValue)
 							.Cast<int?>()
@@ -9818,7 +9818,7 @@ namespace FuseCP.EnterpriseServer
 							p.Property.PropertyValue
 						})
 						.Where(p => p.PropertyName == "CpuCores" && p.ParentPackageId == packageId);
-					if (isCore) result = ps.Sum(p => (int?)Convert.ToInt32(p.PropertyValue)) ?? 0;
+					if (isCore) result = ps.Select(p => p.PropertyValue).AsEnumerable().Sum(v => (int?)Convert.ToInt32(v)) ?? 0;
 					else result = ps
 							.Select(p => p.PropertyValue)
 							.Cast<int?>()
@@ -9878,7 +9878,7 @@ namespace FuseCP.EnterpriseServer
 							p.Property.PropertyValue
 						})
 						.Where(p => p.PropertyName == "RamSize" && p.ParentPackageId == packageId);
-					if (isCore) fixedMem = ps.Sum(p => (int?)Convert.ToInt32(p.PropertyValue)) ?? 0;
+					if (isCore) fixedMem = ps.Select(p => p.PropertyValue).AsEnumerable().Sum(v => (int?)Convert.ToInt32(v)) ?? 0;
 					else fixedMem = ps
 							.Select(p => p.PropertyValue)
 							.Cast<int?>()
@@ -9899,7 +9899,7 @@ namespace FuseCP.EnterpriseServer
 							p.Property.PropertyValue
 						})
 						.Where(p => p.PropertyName == "DynamicMemory.Maximum" && p.ParentPackageId == packageId);
-					if (isCore) dynamicMem = ps.Sum(p => (int?)Convert.ToInt32(p.PropertyValue)) ?? 0;
+					if (isCore) dynamicMem = ps.Select(p => p.PropertyValue).AsEnumerable().Sum(v => (int?)Convert.ToInt32(v)) ?? 0;
 					else dynamicMem = ps
 							.Select(p => p.PropertyValue)
 							.Cast<int?>()
@@ -9958,7 +9958,7 @@ namespace FuseCP.EnterpriseServer
 							p.Property.PropertyValue
 						})
 						.Where(p => p.PropertyName == "Memory" && p.ParentPackageId == packageId);
-					if (isCore) result = ps.Sum(p => (int?)Convert.ToInt32(p.PropertyValue)) ?? 0;
+					if (isCore) result = ps.Select(p => p.PropertyValue).AsEnumerable().Sum(v => (int?)Convert.ToInt32(v)) ?? 0;
 					else result = ps
 							.Select(p => p.PropertyValue)
 							.Cast<int?>()
