@@ -37,6 +37,30 @@ namespace FuseCP.Portal.SkinControls
             {
                 BindUser();
             }
+
+            BindUserIdentity();
+        }
+
+        // Display-only identity for the top-bar user menu (re-bound on every request, always HTML-encoded).
+        private void BindUserIdentity()
+        {
+            UserInfo user = PanelSecurity.LoggedUser;
+            if (user == null)
+                return;
+
+            string username = user.Username ?? String.Empty;
+            string fullName = String.Join(" ", new[] { user.FirstName, user.LastName }).Trim();
+            if (String.IsNullOrEmpty(fullName))
+                fullName = username;
+
+            string initialSource = !String.IsNullOrEmpty(user.FirstName) ? user.FirstName : username;
+            string initial = initialSource.Length > 0 ? initialSource.Substring(0, 1).ToUpperInvariant() : "?";
+
+            litUserInitial.Text = HttpUtility.HtmlEncode(initial);
+            litUserInitial2.Text = HttpUtility.HtmlEncode(initial);
+            litUserName.Text = HttpUtility.HtmlEncode(username);
+            litUserFullName.Text = HttpUtility.HtmlEncode(fullName);
+            litUserRole.Text = HttpUtility.HtmlEncode(username + " \u00B7 " + user.Role.ToString());
         }
 
         private void BindUser()
