@@ -65,6 +65,14 @@ namespace FuseCP.Portal
             set { ViewState["ActiveSslTab"] = value; }
         }
 
+        // Whether an installed certificate exists. Kept in ViewState because a View's
+        // Visible property reflects the MultiView's active view and cannot be declared in markup.
+        private bool InstalledTabAvailable
+        {
+            get { return (bool)(ViewState["InstalledTabAvailable"] ?? false); }
+            set { ViewState["InstalledTabAvailable"] = value; }
+        }
+
         public string State
         {
             get
@@ -134,10 +142,10 @@ namespace FuseCP.Portal
 
         private void ApplyTabSelection()
         {
-            liInstalledTabLink.Visible = tabInstalled.Visible;
+            liInstalledTabLink.Visible = InstalledTabAvailable;
             liCsrTabLink.Visible = true;
 
-            bool useInstalled = tabInstalled.Visible && ActiveSslTab == InstalledTabKey;
+            bool useInstalled = InstalledTabAvailable && ActiveSslTab == InstalledTabKey;
             sslTabs.SetActiveView(useInstalled ? tabInstalled : tabCSR);
 
             btnShowInstalledTab.CssClass = useInstalled ? "nav-link active" : "nav-link";
@@ -378,7 +386,7 @@ namespace FuseCP.Portal
             }
             //
             messageBox.ShowSuccessMessage("WEB_INSTALL_CSR");
-            tabInstalled.Visible = true;
+            InstalledTabAvailable = true;
             SetInstalledTabText("Installed Certificate");
             SetCsrTabText("New Certificate");
             pnlInstallCertificate.Visible = false;
@@ -418,7 +426,7 @@ namespace FuseCP.Portal
 
             messageBox.ShowSuccessMessage("WEB_INSTALL_CSR");
             SSLNotInstalled.Visible = false;
-            tabInstalled.Visible = true;
+            InstalledTabAvailable = true;
             RefreshControlLayout();
             SelectInstalledTab();
             ApplyTabSelection();
@@ -496,7 +504,7 @@ namespace FuseCP.Portal
             // Show success message
             messageBox.ShowSuccessMessage(WEB_SSL_DELETE);
             //
-            tabInstalled.Visible = false;
+            InstalledTabAvailable = false;
             SetInstalledTabText(GetLocalizedString("tabInstalled.Text"));
             InstalledCert = null;
             SelectCsrTab();
@@ -572,7 +580,7 @@ namespace FuseCP.Portal
                 SSLCertificate[] certificates = ES.Services.WebServers.GetCertificatesForSite(SiteId);
 
                 // Set some default visible values, states and texts
-                tabInstalled.Visible = false;
+                InstalledTabAvailable = false;
                 SSLNotInstalled.Visible = true;
                 SSLImport.Visible = false;
                 pnlCSR.Visible = false;
@@ -606,7 +614,7 @@ namespace FuseCP.Portal
                 // Web site has active certificate
                 if (hasactive)
                 {
-                    tabInstalled.Visible = true;
+                    InstalledTabAvailable = true;
                     SetInstalledTabText(GetLocalizedString("tabInstalled.Text"));
 
                     InstalledCert = (from c in certificates

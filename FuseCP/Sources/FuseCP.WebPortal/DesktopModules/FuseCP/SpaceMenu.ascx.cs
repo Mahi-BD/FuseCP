@@ -182,7 +182,11 @@ namespace FuseCP.Portal
                     string pid = Request.QueryString.Get("pid").ToString();
                   
 
-                    if (item.NavigateUrl.IndexOf(pid) >= 0)
+                    // Match the pid parameter exactly: a substring test made "SpaceWeb"
+                    // select "SpaceWebSites" and "SpaceWebIPAddresses" at the same time.
+                    if (System.Text.RegularExpressions.Regex.IsMatch(item.NavigateUrl ?? "",
+                        @"[?&]pid=" + System.Text.RegularExpressions.Regex.Escape(pid) + @"(&|$)",
+                        System.Text.RegularExpressions.RegexOptions.IgnoreCase))
                     {
                         item.Selected = true;
                     }

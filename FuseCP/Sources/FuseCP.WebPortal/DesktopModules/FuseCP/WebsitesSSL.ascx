@@ -25,7 +25,7 @@
 	</ul>
 </div>
 <asp:MultiView ID="sslTabs" runat="server" ActiveViewIndex="0">
-	<asp:View ID="tabInstalled" runat="server" Visible="false">
+	<asp:View ID="tabInstalled" runat="server">
 			<div class="Normal">
 				<h2><asp:Localize runat="server" meta:resourcekey="headerInstalledCertificate"/></h2>
 				<table>
@@ -238,7 +238,7 @@
 					<p>
 						<asp:Localize ID="InstallCSRDescription" runat="server" meta:resourcekey="InstallCSRDescription" /></p>
 					<asp:Localize ID="sslCSR" runat="server" meta:resourcekey="sslCSR" />:<br />
-					<asp:TextBox ID="txtCSR" runat="server" CssClass="form-control" CssClass="fcp-code-mono"
+					<asp:TextBox ID="txtCSR" runat="server" CssClass="form-control fcp-code-mono"
 						Rows="25" TextMode="MultiLine" ReadOnly="True" Columns="65" Wrap="false" onfocus="this.select();"></asp:TextBox>
 					<br />
 					<br />
@@ -249,8 +249,8 @@
 						<asp:Localize ID="InstallCSRCertificate" runat="server" meta:resourcekey="InstallCSRCertificate" />
 					</p>
 					<asp:Localize ID="sslCertificate" runat="server" meta:resourcekey="sslCertificate" />:<br />
-					<asp:TextBox ID="txtCertificate" CssClass="form-control" runat="server" Rows="30" Columns="65" Wrap="false"
-						CssClass="fcp-code-mono" TextMode="MultiLine" ReadOnly="False"></asp:TextBox>
+					<asp:TextBox ID="txtCertificate" CssClass="form-control fcp-code-mono" runat="server" Rows="30" Columns="65" Wrap="false"
+						TextMode="MultiLine" ReadOnly="False"></asp:TextBox>
 					<br />
 					<br />
 					<asp:Button ID="btnInstallCertificate" meta:resourcekey="btnInstallCertificate" runat="server"

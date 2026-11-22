@@ -143,7 +143,10 @@ namespace FuseCP.Portal
                         if (pid.Equals("SpaceHome", StringComparison.CurrentCultureIgnoreCase))
                         { pid = "UserSpaces"; }
 
-                        if (item.NavigateUrl.IndexOf(pid) >= 0)
+                        // Exact pid match (a substring test selected unrelated items).
+                        if (System.Text.RegularExpressions.Regex.IsMatch(item.NavigateUrl ?? "",
+                            @"[?&]pid=" + System.Text.RegularExpressions.Regex.Escape(pid) + @"(&|$)",
+                            System.Text.RegularExpressions.RegexOptions.IgnoreCase))
                         {
                             item.Selected = true;
                         }
