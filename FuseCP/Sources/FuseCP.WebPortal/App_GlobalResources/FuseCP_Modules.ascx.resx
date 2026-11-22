@@ -1005,4 +1005,7 @@
   <data name="ModuleTitle.UserAccountAppearanceSettings" xml:space="preserve">
     <value>Appearance and Branding</value>
   </data>
+  <data name="ModuleTitle.ConfigurationSettingsEditor" xml:space="preserve">
+    <value>Edit Settings</value>
+  </data>
 </root>

@@ -204,10 +204,62 @@
         }
     }
 
+
+    // -------------------------------------------------------------- modals --
+    // ModalPopupExtender panels come in several legacy markups. Tag the panel and
+    // its header / close / footer so one set of styles gives every modal the same chrome.
+    var CLOSE_TEXT = /^(close|schlie(ß|ss)en|fermer|cerrar|chiudi|fechar|sluiten|закрыть|إغلاق|×|x)$/i;
+
+    function modalPanels() {
+        var list = [], seen = [];
+        function add(el) { if (el && seen.indexOf(el) < 0) { seen.push(el); list.push(el); } }
+        if (window.Sys && Sys.Application && Sys.Application.getComponents) {
+            var comps = Sys.Application.getComponents();
+            for (var i = 0; i < comps.length; i++) {
+                var c = comps[i];
+                if (c && typeof c.get_PopupControlID === 'function' && typeof c.get_BackgroundCssClass === 'function') {
+                    add(doc.getElementById(c.get_PopupControlID()));
+                }
+            }
+        }
+        var legacy = doc.querySelectorAll('.PopupContainer');
+        for (var j = 0; j < legacy.length; j++) add(legacy[j]);
+        return list;
+    }
+
+    function enhanceModals() {
+        var panels = modalPanels();
+        for (var i = 0; i < panels.length; i++) {
+            var m = panels[i];
+            m.classList.add('fcp-modal');
+            if (m.querySelector('.NormalGridView, .AspNet-GridView, textarea[rows]') &&
+                (m.querySelector('.NormalGridView, .AspNet-GridView') || +(m.querySelector('textarea[rows]').getAttribute('rows')) >= 10)) {
+                m.classList.add('fcp-modal-wide');
+            }
+            var head = m.querySelector('.fcp-modal-header') ||
+                m.querySelector('.widget-content.Popup > .d-flex.border-bottom, .widget-content.Popup > .d-flex:first-child, table.Popup-Header, .popup-header, .Popup-Header, .widget-header');
+            if (head) {
+                head.classList.add('fcp-modal-header');
+                var btns = head.querySelectorAll('button, a.btn, input[type="button"], input[type="submit"]');
+                for (var b = 0; b < btns.length; b++) {
+                    var txt = (btns[b].textContent || btns[b].value || '').replace(/\s+/g, ' ').trim();
+                    if (CLOSE_TEXT.test(txt) || btns[b].querySelector('.bi-x-lg, .bi-x')) {
+                        btns[b].classList.add('fcp-modal-close');
+                        if (!btns[b].getAttribute('aria-label')) btns[b].setAttribute('aria-label', txt || 'Close');
+                        btns[b].setAttribute('title', txt || 'Close');
+                    }
+                }
+            }
+            var foot = m.querySelector('.popup-buttons, .Popup-Footer, .modal-footer, .FormFooter, .popup-footer');
+            if (foot) foot.classList.add('fcp-modal-footer');
+        }
+    }
+
     // ------------------------------------------------------------ enhance --
     function enhance(root) {
         enhanceBreadcrumb();
         neutralizeCancelButtons(root);
+        enhanceModals();
         stackGrids(root);
         syncThemeButtons();
     }
@@ -287,6 +339,8 @@
                 prm.add_endRequest(function () { enhance(doc); });
             }
         }
+        // ACT behaviours are created during Sys.Application init, after DOMContentLoaded.
+        if (window.Sys && Sys.Application && Sys.Application.add_load) Sys.Application.add_load(enhanceModals);
     }
 
     if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init);

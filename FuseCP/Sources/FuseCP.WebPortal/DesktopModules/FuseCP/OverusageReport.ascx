@@ -80,7 +80,7 @@
 </div>
 
 <asp:Panel ID="pnlSummary" runat="server" CssClass="mt-3">
-	<h4><asp:Localize runat="server" meta:resourcekey="OverusageReport.DiskspaceLabel" Text="Diskspace Overusage Report" /></h4>
+	<h4><%= Server.HtmlEncode(GetLocalizedString("OverusageReport.DiskspaceLabel")) %></h4>
 	<asp:GridView ID="gvDiskSummary" runat="server" CssClass="table table-striped table-bordered" AutoGenerateColumns="false" OnRowCommand="OnDiskDetailsRowCommand">
 		<Columns>
 			<asp:BoundField DataField="HostingSpaceName" HeaderText="Hosting Space" />
@@ -97,7 +97,7 @@
 		</Columns>
 	</asp:GridView>
 
-	<h4 class="mt-3"><asp:Localize runat="server" meta:resourcekey="OverusageReport.BandwidthLabel" Text="Bandwidth Overusage Report" /></h4>
+	<h4 class="mt-3"><%= Server.HtmlEncode(GetLocalizedString("OverusageReport.BandwidthLabel")) %></h4>
 	<asp:GridView ID="gvBandwidthSummary" runat="server" CssClass="table table-striped table-bordered" AutoGenerateColumns="false" OnRowCommand="OnBandwidthDetailsRowCommand">
 		<Columns>
 			<asp:BoundField DataField="HostingSpaceName" HeaderText="Hosting Space" />

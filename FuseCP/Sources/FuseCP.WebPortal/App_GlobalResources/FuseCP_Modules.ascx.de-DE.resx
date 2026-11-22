@@ -996,4 +996,7 @@
   <data name="ModuleTitle.VirtualDirectoryProperties" xml:space="preserve">
     <value>Einstellungen des virtuelle Verzeichnisses</value>
   </data>
+  <data name="ModuleTitle.ConfigurationSettingsEditor" xml:space="preserve">
+    <value>Einstellungen bearbeiten</value>
+  </data>
 </root>

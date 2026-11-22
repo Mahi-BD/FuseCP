@@ -23,8 +23,8 @@
         <button type="button" class="fcp-icon-btn fcp-nav-toggle" aria-controls="fcpSidebar" aria-expanded="false" aria-label="Toggle navigation" title="Menu">
             <i class="bi bi-list" aria-hidden="true"></i>
         </button>
-        <div class="fcp-brand logo">
-            <fcp:Logo ID="logo" runat="server" />
+        <div class="fcp-brand fcp-brand-top logo">
+            <fcp:Logo ID="logoTop" runat="server" />
         </div>
         <div class="fcp-topbar-search" id="fcpTopSearch" role="search">
             <fcp:GlobalSearch ID="globalSearch" runat="server" />
@@ -41,9 +41,11 @@
     </header>
 
     <aside class="fcp-sidebar" id="fcpSidebar" aria-label="Main menu">
+        <div class="fcp-sidebar-brand logo">
+            <fcp:Logo ID="logo" runat="server" />
+        </div>
         <div class="fcp-sidebar-scroll">
             <nav id="main-nav" class="main-nav">
-                <h3 class="fcp-nav-label">Main Menu</h3>
                 <fcp:TopMenu ID="leftMenu" runat="server" MenuAlignment="left" />
                 <asp:PlaceHolder ID="LeftPane" runat="server"></asp:PlaceHolder>
                 <fcp:TopMenu ID="rightMenu" runat="server" MenuAlignment="right" />

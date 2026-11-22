@@ -990,4 +990,7 @@
   <data name="ModuleTitle.UserAccountAppearanceSettings" xml:space="preserve">
     <value>المظهر والهوية</value>
   </data>
+  <data name="ModuleTitle.ConfigurationSettingsEditor" xml:space="preserve">
+    <value>تعديل الإعدادات</value>
+  </data>
 </root>

@@ -277,17 +277,19 @@ html body.fcp-has-shell > form { height: auto !important; overflow: visible !imp
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 0 16px 0 12px;
+    margin-left: @fcp-sidebar-w;
+    padding: 0 20px 0 16px;
     background: var(--fcp-topbar-bg);
     border-bottom: 1px solid var(--fcp-topbar-bdr);
     box-shadow: 0 1px 0 rgba(16, 24, 40, .02);
+    transition: margin-left .2s ease;
 }
 
+// Top-bar logo: only shown when the sidebar is an off-canvas drawer
 .fcp-brand {
-    display: flex;
+    display: none;
     align-items: center;
     flex: 0 0 auto;
-    width: @fcp-sidebar-w - 64px;
     min-width: 0;
 
     a { display: inline-flex; align-items: center; }
@@ -559,8 +561,8 @@ html body .ui-autocomplete.ui-menu {
 // Sidebar ---------------------------------------------------------------------
 .fcp-sidebar {
     position: fixed;
-    z-index: 1030;
-    top: @fcp-topbar-h;
+    z-index: 1040;
+    top: 0;
     left: 0;
     bottom: 0;
     width: @fcp-sidebar-w;
@@ -569,6 +571,29 @@ html body .ui-autocomplete.ui-menu {
     background: var(--fcp-sidebar-bg);
     border-right: 1px solid rgba(0, 0, 0, .04);
     transition: width .2s ease, transform .25s ease;
+}
+
+// Brand block at the top of the sidebar: white logo on the navy column,
+// same height as the top bar so the two read as one header line.
+.fcp-sidebar-brand {
+    flex: 0 0 @fcp-topbar-h;
+    display: flex;
+    align-items: center;
+    height: @fcp-topbar-h;
+    padding: 0 22px;
+    border-bottom: 1px solid var(--fcp-sidebar-line);
+    overflow: hidden;
+
+    a { display: inline-flex; align-items: center; min-width: 0; border-radius: 6px; }
+    a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+    img {
+        display: block;
+        height: 28px;
+        width: auto;
+        max-width: 180px;
+        filter: brightness(0) invert(1);
+        transition: width .2s ease;
+    }
 }
 
 .fcp-sidebar-scroll {
@@ -613,10 +638,10 @@ html body .ui-autocomplete.ui-menu {
         margin: 6px 22px 8px !important;
         padding: 0 !important;
         color: var(--fcp-sidebar-label) !important;
-        font-size: .6875rem !important;
+        font-size: .75rem !important;
         font-weight: 600 !important;
-        letter-spacing: .08em;
-        text-transform: uppercase;
+        letter-spacing: 0;
+        text-transform: none;
         line-height: 1.6;
         background: none !important;
         border: 0 !important;
@@ -791,8 +816,8 @@ html body .ui-autocomplete.ui-menu {
 // Backdrop (drawer mode)
 .fcp-backdrop {
     position: fixed;
-    inset: @fcp-topbar-h 0 0 0;
-    z-index: 1025;
+    inset: 0;
+    z-index: 1038;
     background: rgba(15, 23, 42, .45);
     backdrop-filter: blur(2px);
     opacity: 0;
@@ -858,7 +883,10 @@ section#ContentOneColumn { display: block; }
 @media (min-width: 992px) {
     html.fcp-nav-collapsed {
         .fcp-sidebar { width: @fcp-rail-w; }
-        .fcp-main { margin-left: @fcp-rail-w; }
+        .fcp-main, .fcp-topbar { margin-left: @fcp-rail-w; }
+        // Rail: keep only the gear mark at the left edge of the logo
+        .fcp-sidebar-brand { padding: 0; justify-content: center; }
+        .fcp-sidebar-brand img { width: 30px; height: 28px; object-fit: cover; object-position: left center; }
         .fcp-sidebar .fcp-nav-label, .fcp-sidebar .main-nav h3 { visibility: hidden; height: 0; margin: 0 !important; }
         .fcp-sidebar ul.main-menu li > a {
             justify-content: center;
@@ -882,7 +910,8 @@ section#ContentOneColumn { display: block; }
         box-shadow: none;
     }
     .fcp-sidebar-foot { display: none; }
-    .fcp-main { margin-left: 0; }
+    .fcp-main, .fcp-topbar { margin-left: 0; }
+    .fcp-brand { display: flex; }
 
     html.fcp-nav-open {
         .fcp-sidebar { transform: translateX(0); box-shadow: var(--fcp-shadow-lg); }
@@ -890,7 +919,6 @@ section#ContentOneColumn { display: block; }
         body { overflow: hidden; }
     }
 
-    .fcp-brand { width: auto; }
     .fcp-content { padding: 16px 20px 28px !important; }
     .fcp-footer { padding: 12px 20px !important; }
 }
@@ -1191,10 +1219,10 @@ html body table.RightBlockTable {
     td.SubHead, td:first-child {
         padding: 0 0 2px !important;
         color: var(--fcp-muted) !important;
-        font-size: .6875rem !important;
-        font-weight: 600 !important;
-        letter-spacing: .05em;
-        text-transform: uppercase;
+        font-size: .75rem !important;
+        font-weight: 500 !important;
+        letter-spacing: 0;
+        text-transform: none;
     }
     td.Normal { color: var(--fcp-text-hi); font-size: .8125rem; min-height: 1.2em; }
 }
@@ -1453,10 +1481,10 @@ html body table.Shevron {
     td { padding: 0 !important; border: 0 !important; vertical-align: middle; }
     td:first-child, td.text-nowrap {
         color: var(--fcp-text-hi);
-        font-size: .75rem !important;
+        font-size: .875rem !important;
         font-weight: 600 !important;
-        letter-spacing: .06em;
-        text-transform: uppercase;
+        letter-spacing: -.005em;
+        text-transform: none;
         padding-right: 12px !important;
         span { font-size: inherit !important; font-weight: inherit !important; }
     }
@@ -1510,11 +1538,11 @@ html body table.table {
         border-bottom: 1px solid var(--fcp-border) !important;
         background: var(--fcp-surface-alt) !important;
         color: var(--fcp-muted) !important;
-        font-size: .6875rem !important;
+        font-size: .75rem !important;
         font-weight: 600 !important;
-        letter-spacing: .06em;
-        text-transform: uppercase;
-        text-align: left;
+        letter-spacing: 0;
+        text-transform: none;
+        text-align: start !important;
         white-space: nowrap;
         vertical-align: middle;
         a { color: inherit !important; text-decoration: none !important; }
@@ -1908,10 +1936,10 @@ html body .fcp-content pre { max-width: 100%; overflow-x: auto; }
                     flex: 0 0 auto;
                     max-width: 45%;
                     color: var(--fcp-muted);
-                    font-size: .6875rem;
-                    font-weight: 600;
-                    letter-spacing: .05em;
-                    text-transform: uppercase;
+                    font-size: .75rem;
+                    font-weight: 500;
+                    letter-spacing: 0;
+                    text-transform: none;
                     text-align: left;
                 }
                 &:not([data-label])::before, &[data-label=""]::before { display: none; }
@@ -2230,4 +2258,363 @@ html body table.ajax__validatorcallout_popup_table {
         max-width: calc(100% - 24px);
         transform: translateY(44px); // below the field it describes, not on top of it
     }
+}
+
+// =============================================================================
+// Professional pass (2026-11-22): toolbars, buttons, file manager, modals
+// =============================================================================
+
+// ---------------------------------------------------------------- Buttons v2 --
+// One calm system: neutral secondary (white + hairline border + grey icon),
+// solid primary for the main action, outline for destructive actions.
+html body .btn {
+    gap: 8px;
+    min-height: 36px;
+    padding: 0 14px;
+    font-weight: 550;
+    letter-spacing: 0;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, .05);
+
+    > i.bi, > .bi { font-size: 1rem; }
+    > i.bi:empty + * { margin: 0; }
+}
+html body .btn-sm, html body .btn-group-sm > .btn { min-height: 30px; padding: 0 10px; gap: 6px; > i.bi { font-size: .875rem; } }
+
+html body .btn-secondary, html body .btn-default, html body .btn-light, html body .btn.fcp-btn-neutral {
+    color: var(--fcp-text-hi) !important;
+    > i.bi { color: var(--fcp-muted); transition: color .15s ease; }
+    &:hover > i.bi, &:focus-visible > i.bi { color: var(--fcp-text-hi); }
+}
+
+html body .btn-outline-danger {
+    color: var(--fcp-btn-danger-bg) !important;
+    border-color: color-mix(in srgb, var(--fcp-btn-danger-bg) 45%, var(--fcp-input-bdr)) !important;
+    background: var(--fcp-surface) !important;
+    &:hover, &:focus-visible { color: var(--fcp-btn-danger-h-bg) !important; border-color: var(--fcp-btn-danger-bg) !important; background: var(--fcp-danger-soft) !important; }
+}
+html.dark-theme body .btn-outline-danger { color: var(--fcp-danger-text) !important; }
+
+html body .btn.disabled, html body .btn:disabled, html body .btn[disabled], html body a.btn.aspNetDisabled {
+    opacity: 1;
+    color: var(--fcp-subtle) !important;
+    background: var(--fcp-surface-alt) !important;
+    border-color: var(--fcp-border) !important;
+    box-shadow: none !important;
+    pointer-events: none;
+    > i.bi { color: inherit; }
+}
+
+// ---------------------------------------------------------------- Toolbars v2 -
+html body .FormButtonsBar {
+    justify-content: flex-start;
+    text-align: start;
+    > img[src*="separator" i], > img[src*="Separator"] { display: none; }
+}
+
+// Grouped toolbar: groups sit left-aligned, a hairline divides them.
+html body .fcp-toolbar {
+    gap: 8px 0;
+    padding: 16px 20px !important;
+    border-bottom: 1px solid var(--fcp-border) !important;
+
+    .fcp-toolbar-group {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        padding: 0 12px;
+        position: relative;
+        &:first-child { padding-left: 0; }
+        &:last-child { padding-right: 0; }
+        & + .fcp-toolbar-group::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 6px;
+            bottom: 6px;
+            width: 1px;
+            background: var(--fcp-border);
+        }
+        &.ms-auto::before { display: none; }
+    }
+}
+
+// ---------------------------------------------------------------- File manager -
+html body .fcp-pathbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 8px 20px;
+    border-bottom: 1px solid var(--fcp-border);
+    background: var(--fcp-surface-alt);
+    text-align: start;
+
+    > .bi { color: var(--fcp-muted); font-size: 1.05rem; }
+    .fcp-pathbar-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-width: 0; flex: 1 1 auto; }
+    .fcp-pathbar-crumbs a {
+        padding: 3px 6px;
+        border-radius: 6px;
+        color: var(--fcp-text) !important;
+        font-weight: 500;
+        &:hover { background: var(--fcp-surface-h); color: var(--fcp-text-hi) !important; }
+        &:last-of-type { color: var(--fcp-text-hi) !important; font-weight: 600; }
+    }
+    .fcp-pathbar-sep { color: var(--fcp-subtle); font-size: .7rem; }
+}
+
+html body .fcp-filelist {
+    max-height: min(62vh, 640px);
+    overflow: auto;
+
+    table > tbody > tr:first-child > th, table > thead > tr > th { position: sticky; top: 0; z-index: 1; }
+    .fcp-col-check { width: 44px; padding-right: 0 !important; }
+    .fcp-col-num { width: 110px; text-align: right !important; white-space: nowrap; }
+    .fcp-col-date { width: 190px; white-space: nowrap; color: var(--fcp-muted); }
+    td img { width: 18px; height: 18px; object-fit: contain; }
+    td input[type="image"] { width: 16px; height: 16px; margin-left: 6px; opacity: .55; vertical-align: middle; transition: opacity .15s ease; }
+    tr:hover td input[type="image"] { opacity: 1; }
+}
+
+// Footer bar under a grid (disk usage + action)
+html body .card .FormFooter, html body .card .FormFooterClean {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 20px !important;
+    border-top: 1px solid var(--fcp-border);
+    background: var(--fcp-surface-alt) !important;
+    color: var(--fcp-muted);
+    font-size: .8125rem;
+}
+
+// Grid headers always start-aligned with their cells (legacy markup centred some)
+html body .NormalGridView th, html body .AspNet-GridView th, html body table.table > thead > tr > th { text-align: start !important; }
+html body .NormalGridView th.fcp-col-num, html body .AspNet-GridView th.fcp-col-num { text-align: right !important; }
+
+// ---------------------------------------------------------------- Modals v2 ---
+// fcp-shell.js tags every ModalPopupExtender panel with .fcp-modal and its
+// parts with .fcp-modal-header / .fcp-modal-footer, whatever the legacy markup.
+html body .modalBackground {
+    background: rgba(13, 20, 33, .48) !important;
+    backdrop-filter: blur(3px);
+}
+
+html body .fcp-modal {
+    width: min(560px, calc(100vw - 32px)) !important;
+    max-height: calc(100dvh - 48px) !important;
+    display: flex !important;
+    flex-direction: column;
+    padding: 0 !important;
+    border: 1px solid var(--fcp-border) !important;
+    border-radius: 14px !important;
+    background: var(--fcp-surface) !important;
+    box-shadow: 0 24px 48px -12px rgba(16, 24, 40, .25), 0 0 0 1px rgba(16, 24, 40, .03) !important;
+    overflow: hidden !important;
+    text-align: start;
+
+    &[style*="display: none"], &[style*="display:none"] { display: none !important; }
+    &.fileeditor, &.fcp-modal-wide { width: min(960px, calc(100vw - 32px)) !important; }
+
+    // Flatten the legacy wrappers so the modal owns the chrome
+    > .widget, .widget-content.Popup, .Popup-Content, .Popup-Body, > .Content, .Body {
+        margin: 0 !important;
+        padding: 0 !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        max-height: none !important;
+        overflow: visible !important;
+    }
+    // The legacy theme positions .Popup as a fixed full-screen layer; inside a modal it is plain content.
+    .Popup, .Popup-Content, .Popup-Body {
+        position: static !important;
+        inset: auto !important;
+        width: auto !important;
+        height: auto !important;
+        min-width: 0 !important;
+        transform: none !important;
+        display: block !important;
+        z-index: auto !important;
+    }
+    > .widget { display: flex; flex-direction: column; min-height: 0; flex: 1 1 auto; overflow: hidden !important; }
+    .widget-content.Popup { flex: 1 1 auto; overflow: auto !important; padding: 0 22px 20px !important; }
+    .Popup-Content { flex: 1 1 auto; overflow: auto !important; padding: 18px 22px !important; }
+
+    .fcp-modal-header {
+        display: flex !important;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin: 0 -22px 18px !important;
+        padding: 16px 16px 16px 22px !important;
+        border: 0 !important;
+        border-bottom: 1px solid var(--fcp-border) !important;
+        background: transparent !important;
+        width: auto !important;
+
+        h1, h2, h3, h4, .Popup-HeaderTitle {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0 !important;
+            padding: 0 !important;
+            color: var(--fcp-text-hi) !important;
+            font-size: 1rem !important;
+            font-weight: 600 !important;
+            line-height: 1.35;
+            letter-spacing: -.01em;
+            background: none !important;
+        }
+        h3 > .bi, h2 > .bi { color: var(--fcp-accent); font-size: 1.05rem; }
+        .Popup-HeaderLeft, .Popup-HeaderRight { display: none !important; }
+    }
+    > .fcp-modal-header, table.fcp-modal-header { margin: 0 !important; }
+
+    // Close control: an icon button in the header corner
+    .fcp-modal-close {
+        width: 34px;
+        min-height: 34px;
+        padding: 0 !important;
+        border: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        color: var(--fcp-muted) !important;
+        > span, > .ms-1 { display: none !important; }
+        > .bi { color: inherit !important; font-size: .95rem; }
+        &:hover, &:focus-visible { background: var(--fcp-surface-h) !important; color: var(--fcp-text-hi) !important; }
+    }
+
+    .fcp-modal-footer {
+        display: flex !important;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 8px;
+        margin: 0 !important;
+        padding: 14px 22px !important;
+        border: 0 !important;
+        border-top: 1px solid var(--fcp-border) !important;
+        background: var(--fcp-surface-alt) !important;
+        text-align: end;
+        flex: 0 0 auto;
+        width: auto !important;
+        // stray &nbsp; text nodes between buttons
+        font-size: 0;
+        > * { font-size: .8125rem; }
+        .btn.fcp-btn-neutral { margin-right: auto; }
+        .btn + .btn.fcp-btn-neutral { margin-right: 0; }
+    }
+    .widget-content.Popup > .fcp-modal-footer { margin: 20px -22px -20px !important; }
+
+    // Form rows inside modals
+    .FormRow { display: flex; flex-direction: column; gap: 8px; margin: 0 0 14px; }
+    .FormRow:last-child { margin-bottom: 0; }
+    input[type="file"] { width: 100% !important; max-width: 100%; }
+    .form-control, select, textarea, input[type="text"], input[type="password"] { max-width: 100%; }
+    table { max-width: 100%; }
+}
+
+@media (max-width: @fcp-bp-phone) {
+    html body .fcp-modal {
+        width: calc(100vw - 16px) !important;
+        max-height: calc(100dvh - 16px) !important;
+        border-radius: 12px !important;
+    }
+    html body .fcp-modal .fcp-modal-footer .btn { flex: 1 1 auto; }
+    html body .fcp-modal .fcp-modal-footer .btn.fcp-btn-neutral { margin-right: 0; }
+}
+
+// ---------------------------------------------------------------- Card header polish
+html body .card > .card-header .card-title { font-size: 1rem !important; font-weight: 600 !important; letter-spacing: -.01em; }
+
+// ---------------------------------------------------------------- RTL for v2 parts
+html[dir="rtl"], html[dir="RTL"] {
+    .fcp-topbar { margin-left: 0; margin-right: @fcp-sidebar-w; }
+    .fcp-toolbar .fcp-toolbar-group + .fcp-toolbar-group::before { left: auto; right: 0; }
+    .fcp-modal .fcp-modal-footer .btn.fcp-btn-neutral { margin-right: 0; margin-left: auto; }
+    .fcp-pathbar .fcp-pathbar-sep { transform: scaleX(-1); }
+}
+@media (min-width: 992px) {
+    html[dir="rtl"].fcp-nav-collapsed .fcp-topbar, html[dir="RTL"].fcp-nav-collapsed .fcp-topbar { margin-right: @fcp-rail-w; }
+}
+@media (max-width: @fcp-bp-drawer) {
+    html[dir="rtl"] .fcp-topbar, html[dir="RTL"] .fcp-topbar { margin-right: 0; }
+}
+
+// ---------------------------------------------------------------- Grid footer (usage + action under a list)
+html body .GridFooter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0 !important;
+    padding: 12px 20px !important;
+    border-top: 1px solid var(--fcp-border);
+    background: var(--fcp-surface-alt);
+    color: var(--fcp-muted);
+    font-size: .8125rem;
+    float: none !important;
+    width: auto !important;
+    > .Left, > .Right { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; float: none !important; width: auto !important; }
+    > .Right { margin-left: auto; }
+    > .Left > span:first-child { color: var(--fcp-text); font-weight: 500; }
+}
+
+// ---------------------------------------------------------------- File inputs
+html body input[type="file"] {
+    display: block;
+    width: 100%;
+    max-width: 480px;
+    padding: 5px;
+    border: 1px dashed var(--fcp-input-bdr);
+    border-radius: var(--fcp-radius-sm);
+    background: var(--fcp-surface-alt);
+    color: var(--fcp-muted);
+    font: inherit;
+    font-size: .8125rem;
+    cursor: pointer;
+    transition: border-color .15s ease, background-color .15s ease;
+
+    &:hover { border-color: var(--fcp-accent); background: var(--fcp-accent-soft); }
+    &:focus-visible { outline: 0; box-shadow: var(--fcp-ring); border-color: var(--fcp-accent); }
+    &::file-selector-button {
+        margin-right: 12px;
+        padding: 6px 12px;
+        border: 1px solid var(--fcp-input-bdr);
+        border-radius: 6px;
+        background: var(--fcp-surface);
+        color: var(--fcp-text-hi);
+        font: inherit;
+        font-weight: 550;
+        cursor: pointer;
+    }
+}
+html[dir="rtl"] body input[type="file"]::file-selector-button, html[dir="RTL"] body input[type="file"]::file-selector-button { margin-right: 0; margin-left: 12px; }
+html body .btn.fcp-btn-recalc::before { content: "\F116"; font-family: 'bootstrap-icons'; font-size: 1rem; line-height: 1; color: var(--fcp-muted); }
+@media (max-width: 767.98px) {
+    html body .fcp-toolbar { gap: 8px; padding: 12px !important; }
+    html body .fcp-toolbar .fcp-toolbar-group { display: contents; }
+    html body .fcp-toolbar .btn { min-height: 34px; padding: 0 12px; }
+    html body .fcp-pathbar { padding: 8px 12px; }
+    html body .GridFooter { padding: 12px !important; }
+}
+@media (min-width: 992px) {
+    html.fcp-nav-collapsed .fcp-sidebar ul.main-menu li.has-submenu > a.submenu-toggle::after { display: none !important; }
+}
+
+// ---------------------------------------------------------------- Inset panels (legacy yellow "BorderFillBox")
+html body .BorderFillBox {
+    padding: 12px 14px !important;
+    border: 1px solid var(--fcp-border) !important;
+    border-radius: var(--fcp-radius-sm) !important;
+    background: var(--fcp-surface-alt) !important;
+    color: var(--fcp-text);
+    font-size: .8125rem;
+    ul { margin: 4px 0 10px; padding-left: 18px; }
+    li { margin: 2px 0; }
 }

@@ -17,43 +17,40 @@
 
 <script type="text/javascript" src="/DesktopModules/FuseCP/Scripts/file-manager.js"></script>
 
-<div class="FormButtonsBar">
-		<asp:LinkButton ID="cmdUpload" runat="server" CssClass="btn btn-secondary" CausesValidation="false">
-			<asp:Image ID="Img1" runat="server" SkinID="FM_Upload" /><asp:Localize ID="locUpload" runat="server" meta:resourcekey="locUpload" Text="Upload"/>
+<div class="FormButtonsBar fcp-toolbar" role="toolbar" aria-label="File actions">
+	<div class="fcp-toolbar-group">
+		<asp:LinkButton ID="cmdUpload" runat="server" CssClass="btn btn-primary" CausesValidation="false">
+			<i class="bi bi-upload" aria-hidden="true"></i><asp:Localize ID="locUpload" runat="server" meta:resourcekey="locUpload" Text="Upload"/>
 		</asp:LinkButton>
 		<asp:LinkButton ID="cmdCreateFile" runat="server" CssClass="btn btn-secondary" CausesValidation="false">
-			<asp:Image ID="Img2" runat="server" SkinID="FM_CreateFile" /><asp:Localize ID="locCreateFile" runat="server" meta:resourcekey="locCreateFile" Text="Create File"/>
+			<i class="bi bi-file-earmark-plus" aria-hidden="true"></i><asp:Localize ID="locCreateFile" runat="server" meta:resourcekey="locCreateFile" Text="Create File"/>
 		</asp:LinkButton>
 		<asp:LinkButton ID="cmdCreateFolder" runat="server" CssClass="btn btn-secondary" CausesValidation="false">
-			<asp:Image ID="Img3" runat="server" SkinID="FM_CreateFolder" /><asp:Localize ID="locCreateFolder" runat="server" meta:resourcekey="locCreateFolder" Text="Create Folder"/>
+			<i class="bi bi-folder-plus" aria-hidden="true"></i><asp:Localize ID="locCreateFolder" runat="server" meta:resourcekey="locCreateFolder" Text="Create Folder"/>
 		</asp:LinkButton>
-	
-	<asp:Image ID="Image8" runat="server" SkinID="FM_Separator" />
-	
-		<asp:LinkButton ID="cmdCreateAccessDB" runat="server" CssClass="btn btn-secondary" CausesValidation="false" Enabled="false" >
-			<asp:Image ID="Image2" runat="server" SkinID="FM_CreateAccessDB" /><asp:Localize ID="locCreateAccessDB" runat="server" meta:resourcekey="locCreateAccessDB" Text="Create Access DB" />
+		<asp:LinkButton ID="cmdCreateAccessDB" runat="server" CssClass="btn btn-secondary" CausesValidation="false" Enabled="false">
+			<i class="bi bi-database-add" aria-hidden="true"></i><asp:Localize ID="locCreateAccessDB" runat="server" meta:resourcekey="locCreateAccessDB" Text="Create Access DB"/>
 		</asp:LinkButton>
-	
-	<asp:Image ID="Image9" runat="server" SkinID="FM_Separator" />
-	
+	</div>
+	<div class="fcp-toolbar-group">
 		<asp:LinkButton ID="cmdZipFiles" runat="server" CssClass="btn btn-secondary" CausesValidation="false">
-			<asp:Image ID="Image3" runat="server" SkinID="FM_Zip" /><asp:Localize ID="locZip" runat="server" meta:resourcekey="locZip" Text="Zip"/>
+			<i class="bi bi-file-zip" aria-hidden="true"></i><asp:Localize ID="locZip" runat="server" meta:resourcekey="locZip" Text="Zip"/>
 		</asp:LinkButton>
 		<asp:LinkButton ID="cmdUnzipFiles" runat="server" CssClass="btn btn-secondary" CausesValidation="false" OnClick="cmdUnzipFiles_Click" OnClientClick="ShowUnzipFilesDialog();">
-			<asp:Image ID="Image4" runat="server" SkinID="FM_Unzip" /><asp:Localize ID="locUnzip" runat="server" meta:resourcekey="locUnzip" Text="Unzip"/>
+			<i class="bi bi-box-arrow-up" aria-hidden="true"></i><asp:Localize ID="locUnzip" runat="server" meta:resourcekey="locUnzip" Text="Unzip"/>
 		</asp:LinkButton>
-	
-	<asp:Image ID="Image10" runat="server" SkinID="FM_Separator" />
-	
 		<asp:LinkButton ID="cmdCopyFiles" runat="server" CssClass="btn btn-secondary" CausesValidation="false">
-			<asp:Image ID="Image5" runat="server" SkinID="FM_Copy" /><asp:Localize ID="locCopy" runat="server" meta:resourcekey="locCopy" Text="Copy"/>
+			<i class="bi bi-copy" aria-hidden="true"></i><asp:Localize ID="locCopy" runat="server" meta:resourcekey="locCopy" Text="Copy"/>
 		</asp:LinkButton>
 		<asp:LinkButton ID="cmdMoveFiles" runat="server" CssClass="btn btn-secondary" CausesValidation="false">
-			<asp:Image ID="Image6" runat="server" SkinID="FM_Move" /><asp:Localize ID="locMove" runat="server" meta:resourcekey="locMove" Text="Move"/>
+			<i class="bi bi-folder-symlink" aria-hidden="true"></i><asp:Localize ID="locMove" runat="server" meta:resourcekey="locMove" Text="Move"/>
 		</asp:LinkButton>
-		<asp:LinkButton ID="cmdDeleteFiles" runat="server" CssClass="btn btn-secondary" CausesValidation="false">
-			<asp:Image ID="Image7" runat="server" SkinID="FM_Delete" /><asp:Localize ID="locDelete" runat="server" meta:resourcekey="locDelete" Text="Delete"/>
+	</div>
+	<div class="fcp-toolbar-group ms-auto">
+		<asp:LinkButton ID="cmdDeleteFiles" runat="server" CssClass="btn btn-outline-danger" CausesValidation="false">
+			<i class="bi bi-trash3" aria-hidden="true"></i><asp:Localize ID="locDelete" runat="server" meta:resourcekey="locDelete" Text="Delete"/>
 		</asp:LinkButton>
+	</div>
 </div>
 
 <asp:Panel ID="UploadFilePanel" runat="server" CssClass="PopupContainer" style="display:none" DefaultButton="btnUpload">
@@ -276,54 +273,38 @@
 
 <asp:UpdatePanel ID="FilesUpdatePanel" runat="server" UpdateMode="Conditional" ChildrenAsTriggers="true">
     <ContentTemplate>
- <div class="FormButtonsBar">
-	<table class="table table-borderless align-middle mb-0 w-100">
-		<tr>
-			<td class="Medium" >
-				<asp:Repeater ID="path" Runat="server" OnItemCommand="path_ItemCommand">
-					<ItemTemplate><asp:LinkButton ID="fileName" Runat="server" CssClass=CommandButton CommandName="browse" CommandArgument='<%# Eval("FullName")%>' Text='<%# Eval("Name")%>' CausesValidation="false">
-					</asp:LinkButton></ItemTemplate>
-					<SeparatorTemplate>
-						&nbsp;/&nbsp;
-					</SeparatorTemplate>
-				</asp:Repeater>
-			</td>
-			<td>
-			    <asp:UpdateProgress ID="filesProgress" runat="server"
-			        AssociatedUpdatePanelID="FilesUpdatePanel" DynamicLayout="false">
-			        <ProgressTemplate>
-			            <asp:Image ID="imgSep" runat="server" SkinID="MediumAjaxIndicator" />
-			        </ProgressTemplate>
-			    </asp:UpdateProgress>
-			</td>
-		</tr>
-	</table>
-</div><div class="NormalGridView">
-	<div class="AspNet-GridView">
-		<table class="table table-borderless align-middle mb-0">
-			<thead>
-				<tr>
-					<th ><asp:CheckBox ID="selectAll" Runat="server" onclick="checkAll(this);"></asp:CheckBox></th>
-					<th><asp:Localize ID="locFileName" runat="server" meta:resourcekey="locFileName" /></th>
-					<th ><asp:Localize ID="locSize" runat="server" meta:resourcekey="locSize" /></th>
-					<th ><asp:Localize ID="locModified" runat="server" meta:resourcekey="locModified" /></th>
-				</tr>
-			</thead>
-		</table>
-	</div>
-</div><div style="height:350px; overflow:auto">
+<div class="fcp-pathbar">
+	<i class="bi bi-folder2-open" aria-hidden="true"></i>
+	<nav class="fcp-pathbar-crumbs" aria-label="Current folder">
+		<asp:Repeater ID="path" Runat="server" OnItemCommand="path_ItemCommand">
+			<ItemTemplate><asp:LinkButton ID="fileName" Runat="server" CssClass="CommandButton" CommandName="browse" CommandArgument='<%# Eval("FullName")%>' Text='<%# Eval("Name")%>' CausesValidation="false">
+			</asp:LinkButton></ItemTemplate>
+			<SeparatorTemplate><i class="bi bi-chevron-right fcp-pathbar-sep" aria-hidden="true"></i></SeparatorTemplate>
+		</asp:Repeater>
+	</nav>
+	<asp:UpdateProgress ID="filesProgress" runat="server"
+		AssociatedUpdatePanelID="FilesUpdatePanel" DynamicLayout="false">
+		<ProgressTemplate>
+			<span class="spinner-border spinner-border-sm text-secondary" role="status" aria-label="Loading"></span>
+		</ProgressTemplate>
+	</asp:UpdateProgress>
+</div>
+<div class="fcp-filelist">
 	<asp:GridView ID="gvFiles" runat="server" AutoGenerateColumns="False"
-		AllowSorting="True" CssSelectorClass="NormalGridView" ShowHeader="false"
+		AllowSorting="True" CssSelectorClass="NormalGridView" ShowHeader="true"
 		EmptyDataText="gvFiles" DataKeyNames="Name" OnRowCommand="gvFiles_RowCommand"
 		DataSourceID="odsFilesPaged" PageSize="20" EnableViewState="true">
 		<Columns>
 			<asp:TemplateField>
-				<ItemStyle Width="25px"></ItemStyle>
+				<HeaderStyle CssClass="fcp-col-check"></HeaderStyle>
+				<ItemStyle CssClass="fcp-col-check"></ItemStyle>
+				<HeaderTemplate><asp:CheckBox ID="selectAll" Runat="server" onclick="checkAll(this);" ToolTip="Select all"></asp:CheckBox></HeaderTemplate>
 				<ItemTemplate>
 					<asp:CheckBox ID="selected" Runat="server" onclick="javascript:HighlightRow(this);"></asp:CheckBox>
 				</ItemTemplate>
 			</asp:TemplateField>
-			<asp:TemplateField HeaderText="gvFilesFileName">
+			<asp:TemplateField>
+				<HeaderTemplate><asp:Localize ID="locFileName" runat="server" meta:resourcekey="locFileName" Text="File Name" /></HeaderTemplate>
 				<ItemTemplate>
 				    <img src="<%# GetFileIcon(Container.DataItem) %>" class="align-middle me-1">
 					<asp:HyperLink ID="lnkDownload" runat="server" Visible='<%# !(bool)Eval("IsDirectory") %>'
@@ -348,17 +329,22 @@
 							CommandArgument='<%# Eval("Name") %>'></asp:ImageButton>
 				</ItemTemplate>
 			</asp:TemplateField>
-			<asp:TemplateField HeaderText="gvFilesSize">
-				<ItemStyle Wrap="False" Width="65px"></ItemStyle>
+			<asp:TemplateField>
+				<HeaderTemplate><asp:Localize ID="locSize" runat="server" meta:resourcekey="locSize" Text="Size" /></HeaderTemplate>
+				<HeaderStyle CssClass="fcp-col-num"></HeaderStyle>
+				<ItemStyle Wrap="False" CssClass="fcp-col-num"></ItemStyle>
 				<ItemTemplate>
 					<span id="Span1" runat=server visible='<%# !IsFolder(Container.DataItem) %>' title='<%# Eval("Size") %>'>
 						<%# GetFileSize((long)Eval("Size")) %>
 					</span>
 				</ItemTemplate>
 			</asp:TemplateField>
-			<asp:BoundField DataField="Changed" HeaderText="gvFilesModified">
-				<ItemStyle Wrap="False" Width="135px" ></ItemStyle>
-			</asp:BoundField>
+			<asp:TemplateField>
+				<HeaderTemplate><asp:Localize ID="locModified" runat="server" meta:resourcekey="locModified" Text="Modified" /></HeaderTemplate>
+				<HeaderStyle CssClass="fcp-col-date"></HeaderStyle>
+				<ItemStyle Wrap="False" CssClass="fcp-col-date"></ItemStyle>
+				<ItemTemplate><%# Eval("Changed") %></ItemTemplate>
+			</asp:TemplateField>
 		</Columns>
 	</asp:GridView>
 	<asp:Literal ID="litPath" runat="server" Visible="false" Text="\"></asp:Literal>
@@ -538,14 +524,14 @@
 	</ContentTemplate>
 </asp:UpdatePanel>
 
-<div class="GridFooter">
+<div class="GridFooter fcp-gridfooter">
 	<div class="Left">
 		<asp:Label ID="lblDiskSpace" runat="server" meta:resourcekey="lblDiskSpace" Text="Disk Space, MB:"></asp:Label>
 		<uc4:Quota ID="Quota1" runat="server" QuotaName="OS.Diskspace" />
 	</div>
 	<div class="Right">
 		<asp:LinkButton ID="btnRecalcDiskspace" runat="server" meta:resourcekey="btnRecalcDiskspace"
-						CssClass="btn btn-primary"
+						CssClass="btn btn-secondary fcp-btn-recalc"
 						Text="Calculate Diskspace" OnClientClick="return confirm('Proceed?');" OnClick="btnRecalcDiskspace_Click" />
 	</div>
 </div>
