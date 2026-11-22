@@ -22,16 +22,15 @@
                     <div>
                         <asp:Repeater ID="PackageGroups" runat="server" DataSource='<%# GetIconsDataSource((int)Eval("PackageID"))  %>' > 
                             <ItemTemplate>
-                                <h4>
-                                <asp:Label ID="lblGroup" runat="server" CssClass="LinkText" Text='<%# Eval("Text") %>' />
-                                </h4>
-                                <asp:DataList ID="PackageIcons" runat="server" DataSource='<%# GetIconMenuItems(Eval("ChildItems")) %>'
-                                    RepeatColumns="5" RepeatDirection="Horizontal">
+                                <h4 class="fcp-tile-group-title"><asp:Label ID="lblGroup" runat="server" Text='<%# Eval("Text") %>' /></h4>
+                                <div class="fcp-tiles">
+                                <asp:Repeater ID="PackageIcons" runat="server" DataSource='<%# GetIconMenuItems(Eval("ChildItems")) %>'>
                                     <ItemTemplate>
-                                        <asp:Panel ID="IconPanel" runat="server" CssClass="Icon">
-                                            <asp:HyperLink ID="imgLink" runat="server" NavigateUrl='<%# Eval("NavigateURL") %>'><asp:Image ID="imgIcon" runat="server" CssClass="fcp-package-icon" ImageUrl='<%# Eval("ImageUrl") %>' AlternateText='<%# Eval("Text") %>' ToolTip='<%# Eval("Text") %>' /></asp:HyperLink>
-                                            <br />
-                                            <asp:HyperLink ID="lnkIcon" runat="server" NavigateUrl='<%# Eval("NavigateURL") %>'><%# Eval("Text") %></asp:HyperLink>
+                                        <asp:Panel ID="IconPanel" runat="server" CssClass="Icon fcp-tile">
+                                            <asp:HyperLink ID="imgLink" runat="server" CssClass="fcp-tile-link" NavigateUrl='<%# Eval("NavigateURL") %>'>
+                                                <span class="fcp-tile-icon"><asp:Image ID="imgIcon" runat="server" CssClass="fcp-package-icon" ImageUrl='<%# Eval("ImageUrl") %>' AlternateText="" /></span>
+                                                <span class="fcp-tile-label"><%# HttpUtility.HtmlEncode(Convert.ToString(Eval("Text"))) %></span>
+                                            </asp:HyperLink>
                                         </asp:Panel>
                                         <asp:Panel ID="IconMenu" runat="server" CssClass="IconMenu" Visible='<%# IsIconMenuVisible(Eval("ChildItems")) %>'>
                                             <ul>
@@ -43,9 +42,10 @@
                                             </ul>
                                         </asp:Panel>
                                         <ajaxToolkit:HoverMenuExtender TargetControlID="IconPanel" PopupControlID="IconMenu" runat="server"
-                                            PopupPosition="Right" HoverCssClass="Icon Hover"></ajaxToolkit:HoverMenuExtender>
+                                            PopupPosition="Right" HoverCssClass="Icon fcp-tile Hover"></ajaxToolkit:HoverMenuExtender>
                                     </ItemTemplate>
-                                </asp:DataList>
+                                </asp:Repeater>
+                            </div>
 
                             </ItemTemplate>
                         </asp:Repeater>

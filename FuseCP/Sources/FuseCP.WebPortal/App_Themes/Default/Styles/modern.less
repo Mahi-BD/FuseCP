@@ -2618,3 +2618,137 @@ html body .BorderFillBox {
     ul { margin: 4px 0 10px; padding-left: 18px; }
     li { margin: 2px 0; }
 }
+
+// ---------------------------------------------------------------- Hosting space quick links (UserSpaces / UserOrganization)
+html body .fcp-user-packages-panel {
+    .space-select { max-width: 420px; margin-bottom: 20px; }
+}
+
+html body .fcp-tile-group-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 24px 0 12px !important;
+    padding: 0 !important;
+    color: var(--fcp-text-hi) !important;
+    font-size: .875rem !important;
+    font-weight: 600 !important;
+    line-height: 1.3;
+    letter-spacing: -.005em;
+    text-transform: none;
+
+    span { color: inherit !important; font: inherit !important; }
+    &::after { content: ""; flex: 1 1 auto; height: 1px; background: var(--fcp-border); }
+}
+html body .space-select + div > .fcp-tile-group-title:first-child,
+html body .fcp-user-packages-panel .card-body > div:first-child > .fcp-tile-group-title:first-child { margin-top: 20px !important; }
+
+html body .fcp-tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(136px, 100%), 1fr));
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+}
+
+html body .fcp-tile {
+    float: none !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 1px solid var(--fcp-border) !important;
+    border-radius: 12px !important;
+    background: var(--fcp-surface) !important;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, .04) !important;
+    text-align: center;
+    transition: border-color .15s ease, background-color .15s ease, box-shadow .15s ease;
+
+    &:hover, &.Hover, &:focus-within {
+        border-color: color-mix(in srgb, var(--fcp-accent) 55%, var(--fcp-border)) !important;
+        background: var(--fcp-accent-soft) !important;
+        box-shadow: 0 4px 12px -4px rgba(16, 24, 40, .12) !important;
+    }
+
+    .fcp-tile-link {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 10px;
+        height: 100%;
+        min-height: 112px;
+        padding: 18px 10px 14px;
+        border-radius: 11px;
+        color: var(--fcp-text-hi) !important;
+        text-decoration: none !important;
+        &:focus-visible { outline: 0; box-shadow: var(--fcp-ring); }
+    }
+
+    .fcp-tile-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 auto;
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        background: var(--fcp-icon-tile);
+    }
+    .fcp-tile-icon img, img.fcp-package-icon {
+        width: 26px !important;
+        height: 26px !important;
+        max-width: none;
+        object-fit: contain;
+        margin: 0 !important;
+        filter: brightness(0) saturate(100%) invert(29%) sepia(86%) saturate(1683%) hue-rotate(191deg) brightness(93%) contrast(93%);
+    }
+    .fcp-tile-label {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        font-size: .8125rem;
+        font-weight: 500;
+        line-height: 1.3;
+        overflow-wrap: anywhere;
+    }
+}
+html.dark-theme body .fcp-tile .fcp-tile-icon img {
+    filter: brightness(0) saturate(100%) invert(68%) sepia(39%) saturate(1093%) hue-rotate(184deg) brightness(101%) contrast(92%);
+}
+@media (prefers-color-scheme: dark) {
+    html:not(.light-theme):not(.dark-theme):not(.semi-dark):not(.minimal-theme) body .fcp-tile .fcp-tile-icon img {
+        filter: brightness(0) saturate(100%) invert(68%) sepia(39%) saturate(1093%) hue-rotate(184deg) brightness(101%) contrast(92%);
+    }
+}
+
+// Hover sub-menu next to a tile (HoverMenuExtender)
+html body .IconMenu {
+    min-width: 200px;
+    padding: 6px !important;
+    border: 1px solid var(--fcp-border) !important;
+    border-radius: var(--fcp-radius-sm) !important;
+    background: var(--fcp-surface) !important;
+    box-shadow: var(--fcp-shadow-lg) !important;
+    z-index: 1050;
+    ul { list-style: none; margin: 0; padding: 0; }
+    li { margin: 0; padding: 0; }
+    a { display: block; padding: 7px 10px; border-radius: 6px; color: var(--fcp-text) !important; font-size: .8125rem; font-weight: 500; }
+    a:hover { background: var(--fcp-surface-h); color: var(--fcp-text-hi) !important; }
+}
+
+@media (max-width: @fcp-bp-phone) {
+    html body .fcp-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    html body .fcp-tile .fcp-tile-link { min-height: 100px; padding: 14px 8px 12px; }
+}
+
+// Sentence case everywhere legacy rules still force all-caps grid labels
+html body .fcp-home-hosting-spaces-grid .AspNet-GridView th,
+html body .fcp-home-hosting-spaces-grid th,
+html body .fcp-schedules-grid-wrap tbody tr td::before,
+html body table.fcp-responsive-grid > tbody > tr > td::before {
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+    font-size: .75rem !important;
+}

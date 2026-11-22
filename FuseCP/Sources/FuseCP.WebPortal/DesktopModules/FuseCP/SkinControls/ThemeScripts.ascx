@@ -1,9 +1,46 @@
-<%@ Control AutoEventWireup="true" %>
+<%@ Control Language="C#" AutoEventWireup="true" %>
+<script runat="server">
+    // Cache busting: theme files are served without an expiry, so browsers can keep an
+    // old main.css / fcp-shell.js after a deploy. Stamp them with the file's write time.
+    protected string V(string themeRelative)
+    {
+        string url = ResolveUrl("~/App_Themes/" + Page.Theme + "/" + themeRelative);
+        try
+        {
+            string path = Server.MapPath("~/App_Themes/" + Page.Theme + "/" + themeRelative);
+            if (System.IO.File.Exists(path))
+                url += "?v=" + System.IO.File.GetLastWriteTimeUtc(path).Ticks.ToString("x");
+        }
+        catch { }
+        return url;
+    }
+
+    protected override void OnPreRender(EventArgs e)
+    {
+        base.OnPreRender(e);
+        if (Page.Header == null) return;
+        foreach (Control c in Page.Header.Controls)
+        {
+            var link = c as System.Web.UI.HtmlControls.HtmlLink;
+            if (link == null || string.IsNullOrEmpty(link.Href) || link.Href.Contains("?")) continue;
+            string href = link.Href;
+            int i = href.IndexOf("App_Themes/", StringComparison.OrdinalIgnoreCase);
+            if (i < 0 || !href.EndsWith(".css", StringComparison.OrdinalIgnoreCase)) continue;
+            try
+            {
+                string path = Server.MapPath("~/" + href.Substring(i));
+                if (System.IO.File.Exists(path))
+                    link.Href = href + "?v=" + System.IO.File.GetLastWriteTimeUtc(path).Ticks.ToString("x");
+            }
+            catch { }
+        }
+    }
+</script>
 <!-- Shared runtime script stack for default portal skins. -->
 <script src='<%= ResolveUrl("~/App_Themes/" + Page.Theme + "/js/jquery/jquery-2.1.0.min.js") %>'></script>
 <script src='<%= ResolveUrl("~/App_Themes/" + Page.Theme + "/js/bootstrap/bootstrap.js") %>'></script>
-<script src='<%= ResolveUrl("~/App_Themes/" + Page.Theme + "/js/fcp-common.js") %>'></script>
-<script src='<%= ResolveUrl("~/App_Themes/" + Page.Theme + "/js/fcp-shell.js") %>'></script>
+<script src='<%= V("js/fcp-common.js") %>'></script>
+<script src='<%= V("js/fcp-shell.js") %>'></script>
 <script src='<%= ResolveUrl("~/App_Themes/" + Page.Theme + "/js/fcp-charts.js") %>'></script>
 <script src='<%= ResolveUrl("~/App_Themes/" + Page.Theme + "/js/fcp-elements.js") %>'></script>
 <script src='<%= ResolveUrl("~/App_Themes/" + Page.Theme + "/js/plugin/plugins.js") %>'></script>
