@@ -1,80 +1,69 @@
 <%@ Control Language="C#" AutoEventWireup="true" CodeBehind="Login.ascx.cs" Inherits="FuseCP.Portal.Login" %>
 
+<div class="card-body fcp-auth-form" runat="server" id="userPwdDiv">
+    <p class="fcp-auth-sub">Welcome back. Sign in with your control panel account.</p>
 
-<div class="card-body mb-3" runat="server" id="userPwdDiv">
-    <div class="row g-3 mb-3">
-        <div class="col-sm-12">
-            <div class="input-group">
-                <span class="input-group-text"><i class="bi bi-person" aria-hidden="true"></i></span>
-                <asp:TextBox ID="txtUsername" runat="server" CssClass="form-control"></asp:TextBox>
-            </div>
-            <asp:RequiredFieldValidator ID="usernameValidator" runat="server" ErrorMessage="*" Text="" ControlToValidate="txtUsername" Display="None" ValidationGroup="LoginForm"></asp:RequiredFieldValidator>
+    <div class="fcp-auth-field">
+        <asp:Label runat="server" AssociatedControlID="txtUsername" CssClass="fcp-auth-label" Text="Username" />
+        <div class="fcp-auth-input">
+            <i class="bi bi-person" aria-hidden="true"></i>
+            <asp:TextBox ID="txtUsername" runat="server" CssClass="form-control" autocomplete="username" placeholder="Enter your username"></asp:TextBox>
         </div>
+        <asp:RequiredFieldValidator ID="usernameValidator" runat="server" ErrorMessage="*" Text="" ControlToValidate="txtUsername" Display="None" ValidationGroup="LoginForm"></asp:RequiredFieldValidator>
     </div>
-    <div class="row g-3 mb-3">
-        <div class="col-sm-12">
-            <div class="input-group">
-                <span class="input-group-text"><i class="bi bi-lock" aria-hidden="true"></i></span>
-                <asp:TextBox ID="txtPassword" runat="server" CssClass="form-control" TextMode="Password"></asp:TextBox>
-            </div>
-            <asp:RequiredFieldValidator ID="passwordValidator" runat="server" ErrorMessage="*" Text="" ControlToValidate="txtPassword" Display="None" ValidationGroup="LoginForm"></asp:RequiredFieldValidator>
+
+    <div class="fcp-auth-field">
+        <asp:Label runat="server" AssociatedControlID="txtPassword" CssClass="fcp-auth-label" Text="Password" />
+        <div class="fcp-auth-input">
+            <i class="bi bi-lock" aria-hidden="true"></i>
+            <asp:TextBox ID="txtPassword" runat="server" CssClass="form-control" TextMode="Password" autocomplete="current-password" placeholder="Enter your password"></asp:TextBox>
+            <button type="button" class="fcp-auth-eye" aria-label="Show password" title="Show password"><i class="bi bi-eye" aria-hidden="true"></i></button>
         </div>
+        <asp:RequiredFieldValidator ID="passwordValidator" runat="server" ErrorMessage="*" Text="" ControlToValidate="txtPassword" Display="None" ValidationGroup="LoginForm"></asp:RequiredFieldValidator>
     </div>
-    <div class="row g-2 align-items-center mb-2">
-        <div class="col-sm-6 mb-2 mb-sm-0">
+
+    <div class="fcp-auth-row">
+        <div class="fcp-auth-remember">
             <asp:CheckBox ID="chkRemember" runat="server" meta:resourcekey="chkRemember" Text="Remember me on this computer"></asp:CheckBox>
         </div>
-        <div class="col-sm-6 text-sm-end">
-            <asp:LinkButton ID="btnLogin" runat="server" CssClass="btn btn-success" OnClick="btnLogin_Click" ValidationGroup="LoginForm" CausesValidation="True">
-                <asp:Localize runat="server" meta:resourcekey="btnLogin" />&nbsp;<i class="bi bi-box-arrow-in-right" aria-hidden="true"></i></asp:LinkButton>
-        </div>
+        <asp:LinkButton ID="cmdForgotPassword" runat="server" CssClass="fcp-auth-link" CausesValidation="False" OnClick="cmdForgotPassword_Click">Forgot password?</asp:LinkButton>
     </div>
-    <hr />
-    <div class="row">
-        <div class="col-sm-12">
-            <h5><asp:Localize ID="forgotpass" runat="server" meta:resourcekey="forgotpass" /></h5>
-            <p><asp:Localize ID="noworries" runat="server" meta:resourcekey="noworries" />
-                <asp:LinkButton ID="cmdForgotPassword" runat="server" CssClass="color-green" CausesValidation="False" OnClick="cmdForgotPassword_Click"><asp:Localize runat="server" meta:resourcekey="cmdForgotPassword" /></asp:LinkButton>
-                <asp:Localize ID="toresetyourpassword" runat="server" meta:resourcekey="toresetyourpassword" />.</p>
-        </div>
-    </div>
+
+    <asp:LinkButton ID="btnLogin" runat="server" CssClass="btn btn-primary fcp-auth-submit" OnClick="btnLogin_Click" ValidationGroup="LoginForm" CausesValidation="True">
+        <asp:Localize runat="server" meta:resourcekey="btnLogin" /><i class="bi bi-arrow-right" aria-hidden="true"></i></asp:LinkButton>
 </div>
-<div class="card-body mb-3" runat="server" id="tokenDiv" visible="false">
-    <div class="row mb-3">
-        <div class="col-sm-12">
-            <div class="input-group">
-                <span class="input-group-text"><i class="bi bi-lock" aria-hidden="true"></i></span>
-                <asp:TextBox ID="txtPin" runat="server" CssClass="form-control"></asp:TextBox>
-            </div>
-            <asp:RequiredFieldValidator ID="pinValidator" runat="server" ErrorMessage="*" Text="" ControlToValidate="txtPin" Display="None" ValidationGroup="PinForm"></asp:RequiredFieldValidator>
+
+<div class="card-body fcp-auth-form" runat="server" id="tokenDiv" visible="false">
+    <p class="fcp-auth-sub">Enter the verification code we just sent you to finish signing in.</p>
+    <div class="fcp-auth-field">
+        <asp:Label runat="server" AssociatedControlID="txtPin" CssClass="fcp-auth-label" Text="Verification code" />
+        <div class="fcp-auth-input">
+            <i class="bi bi-shield-lock" aria-hidden="true"></i>
+            <asp:TextBox ID="txtPin" runat="server" CssClass="form-control fcp-auth-pin" placeholder="000000"></asp:TextBox>
         </div>
+        <asp:RequiredFieldValidator ID="pinValidator" runat="server" ErrorMessage="*" Text="" ControlToValidate="txtPin" Display="None" ValidationGroup="PinForm"></asp:RequiredFieldValidator>
     </div>
-     <div class="row">
-         <div class="col-sm-12">
-            <div class="d-flex justify-content-end flex-wrap gap-2">
-                <asp:LinkButton runat="server" ID="btnResendPin" CssClass="btn btn-success" OnClick="btnResendPin_Click">
-                    <asp:Localize runat="server" meta:resourcekey="btResendPin" />
-                </asp:LinkButton>
-                <asp:LinkButton ID="StyleButton2" runat="server" CssClass="btn btn-success" OnClick="btnVerifyPin_Click" ValidationGroup="PinForm" CausesValidation="True">
-                    <asp:Localize runat="server" meta:resourcekey="btnLogin" />&nbsp;<i class="bi bi-box-arrow-in-right" aria-hidden="true"></i>
-                </asp:LinkButton>
-            </div>
-        </div>
+    <asp:LinkButton ID="StyleButton2" runat="server" CssClass="btn btn-primary fcp-auth-submit" OnClick="btnVerifyPin_Click" ValidationGroup="PinForm" CausesValidation="True">
+        <asp:Localize runat="server" meta:resourcekey="btnLogin" /><i class="bi bi-arrow-right" aria-hidden="true"></i>
+    </asp:LinkButton>
+    <div class="fcp-auth-resend">
+        Didn&rsquo;t get a code?
+        <asp:LinkButton runat="server" ID="btnResendPin" CssClass="fcp-auth-link" OnClick="btnResendPin_Click">
+            <asp:Localize runat="server" meta:resourcekey="btResendPin" />
+        </asp:LinkButton>
     </div>
 </div>
 
-<div class="card-footer">
-    <div class="row g-3 align-items-end">
-        <div class="col-6 fcp-login-select-group">
-            <asp:Label ID="lblLanguage" runat="server" CssClass="form-label mb-1 fcp-login-select-label" meta:resourcekey="lblLanguage" Text="Preferred Language:" AssociatedControlID="ddlLanguage"></asp:Label>
-            <span class="fcp-login-select-icon bi bi-translate" aria-hidden="true"></span>
-            <asp:DropDownList ID="ddlLanguage" runat="server" CssClass="form-select" AutoPostBack="True" OnSelectedIndexChanged="ddlLanguage_SelectedIndexChanged"></asp:DropDownList>
-        </div>
-        <div class="col-6 fcp-login-select-group">
-            <asp:Label ID="lblTheme" runat="server" CssClass="form-label mb-1 fcp-login-select-label" meta:resourcekey="lblTheme" Text="Theme mode:" AssociatedControlID="ddlTheme"></asp:Label>
-            <span class="fcp-login-select-icon bi bi-palette" aria-hidden="true"></span>
-            <asp:DropDownList ID="ddlTheme" runat="server" CssClass="form-select"></asp:DropDownList>
-        </div>
+<div class="card-footer fcp-auth-prefs">
+    <div class="fcp-auth-pref">
+        <asp:Label ID="lblLanguage" runat="server" CssClass="visually-hidden" meta:resourcekey="lblLanguage" Text="Preferred Language:" AssociatedControlID="ddlLanguage"></asp:Label>
+        <i class="bi bi-translate" aria-hidden="true"></i>
+        <asp:DropDownList ID="ddlLanguage" runat="server" CssClass="form-select form-select-sm" AutoPostBack="True" OnSelectedIndexChanged="ddlLanguage_SelectedIndexChanged"></asp:DropDownList>
+    </div>
+    <div class="fcp-auth-pref">
+        <asp:Label ID="lblTheme" runat="server" CssClass="visually-hidden" meta:resourcekey="lblTheme" Text="Theme mode:" AssociatedControlID="ddlTheme"></asp:Label>
+        <i class="bi bi-circle-half" aria-hidden="true"></i>
+        <asp:DropDownList ID="ddlTheme" runat="server" CssClass="form-select form-select-sm"></asp:DropDownList>
     </div>
 </div>
 
@@ -145,7 +134,22 @@
             });
         }
 
+        function wirePasswordEye() {
+            var btn = document.querySelector('.fcp-auth-eye');
+            var input = byIdSuffix('txtPassword');
+            if (!btn || !input) return;
+            btn.addEventListener('click', function () {
+                var show = input.type === 'password';
+                input.type = show ? 'text' : 'password';
+                btn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+                btn.title = btn.getAttribute('aria-label');
+                btn.querySelector('i').className = show ? 'bi bi-eye-slash' : 'bi bi-eye';
+                input.focus();
+            });
+        }
+
         function init() {
+            wirePasswordEye();
             wireEnterToClick('txtUsername', 'btnLogin');
             wireEnterToClick('txtPassword', 'btnLogin');
             wireEnterToClick('txtPin', 'StyleButton2');

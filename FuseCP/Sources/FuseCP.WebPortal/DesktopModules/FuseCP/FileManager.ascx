@@ -58,7 +58,7 @@
         <div class="widget-content Popup">
         <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
             <h3 class="m-0 fs-6 text-secondary"><i class="bi bi-upload"></i> <fcp:PopupHeader runat="server" meta:resourcekey="lblUploadFile" Text="Upload File" /></h3>
-            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="$find(this).get_element().closest('.PopupContainer').style.display='none'; return false;">
+            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="return fcpCloseModal(this);">
                 <i class="bi bi-x-lg" aria-hidden="true"></i>
                 <span class="ms-1">Close</span>
             </button>
@@ -87,7 +87,7 @@
         <div class="widget-content Popup">
         <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
             <h3 class="m-0 fs-6 text-secondary"><i class="bi bi-files"></i> <fcp:PopupHeader runat="server" meta:resourcekey="lblCopySelectedFiles" Text="Copy Selected Files" /></h3>
-            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="$find(this).get_element().closest('.PopupContainer').style.display='none'; return false;">
+            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="return fcpCloseModal(this);">
                 <i class="bi bi-x-lg" aria-hidden="true"></i>
                 <span class="ms-1">Close</span>
             </button>
@@ -113,7 +113,7 @@
         <div class="widget-content Popup">
         <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
             <h3 class="m-0 fs-6 text-secondary"><i class="bi bi-clipboard"></i> <fcp:PopupHeader runat="server" meta:resourcekey="lblMoveSelectedFiles" Text="Move Selected Files" /></h3>
-            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="$find(this).get_element().closest('.PopupContainer').style.display='none'; return false;">
+            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="return fcpCloseModal(this);">
                 <i class="bi bi-x-lg" aria-hidden="true"></i>
                 <span class="ms-1">Close</span>
             </button>
@@ -140,7 +140,7 @@
         <div class="widget-content Popup">
         <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
             <h3 class="m-0 fs-6 text-secondary"><i class="bi bi-file-earmark-code"></i> <fcp:PopupHeader runat="server" meta:resourcekey="lblCreateFile" Text="Create Text File" /></h3>
-            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="$find(this).get_element().closest('.PopupContainer').style.display='none'; return false;">
+            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="return fcpCloseModal(this);">
                 <i class="bi bi-x-lg" aria-hidden="true"></i>
                 <span class="ms-1">Close</span>
             </button>
@@ -171,7 +171,7 @@
         <div class="widget-content Popup">
         <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
             <h3 class="m-0 fs-6 text-secondary"><i class="bi bi-folder"></i> <fcp:PopupHeader runat="server" meta:resourcekey="lblCreateFolder" Text="Create Folder" /></h3>
-            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="$find(this).get_element().closest('.PopupContainer').style.display='none'; return false;">
+            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="return fcpCloseModal(this);">
                 <i class="bi bi-x-lg" aria-hidden="true"></i>
                 <span class="ms-1">Close</span>
             </button>
@@ -197,7 +197,7 @@
         <div class="widget-content Popup">
         <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
             <h3 class="m-0 fs-6 text-secondary"><i class="bi bi-file-earmark-zip"></i> <fcp:PopupHeader runat="server" meta:resourcekey="lblZipFiles" Text="Zip Selected Files" /></h3>
-            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="$find(this).get_element().closest('.PopupContainer').style.display='none'; return false;">
+            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="return fcpCloseModal(this);">
                 <i class="bi bi-x-lg" aria-hidden="true"></i>
                 <span class="ms-1">Close</span>
             </button>
@@ -223,7 +223,7 @@
         <div class="widget-content Popup">
         <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
             <h3 class="m-0 fs-6 text-secondary"><i class="bi bi-database"></i> <fcp:PopupHeader runat="server" meta:resourcekey="lblCreateAccessDatabase" Text="Create Access Database" /></h3>
-            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="$find(this).get_element().closest('.PopupContainer').style.display='none'; return false;">
+            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="return fcpCloseModal(this);">
                 <i class="bi bi-x-lg" aria-hidden="true"></i>
                 <span class="ms-1">Close</span>
             </button>
@@ -250,7 +250,7 @@
         <div class="widget-content Popup">
         <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
             <h3 class="m-0 fs-6 text-secondary"><i class="bi bi-trash"></i> <fcp:PopupHeader runat="server" meta:resourcekey="lblDeleteFiles" Text="Delete Selected Files" /></h3>
-            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="$find(this).get_element().closest('.PopupContainer').style.display='none'; return false;">
+            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="return fcpCloseModal(this);">
                 <i class="bi bi-x-lg" aria-hidden="true"></i>
                 <span class="ms-1">Close</span>
             </button>
@@ -362,7 +362,7 @@
         <div class="widget-content Popup">
         <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
             <h3 class="m-0 fs-6 text-secondary"><i class="bi bi-pencil"></i> <fcp:PopupHeader runat="server" meta:resourcekey="lblEditFile" Text="Edit File" /></h3>
-            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="$find(this).get_element().closest('.PopupContainer').style.display='none'; return false;">
+            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="return fcpCloseModal(this);">
                 <i class="bi bi-x-lg" aria-hidden="true"></i>
                 <span class="ms-1">Close</span>
             </button>
@@ -393,7 +393,7 @@
         <div class="widget-content Popup">
         <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
             <h3 class="m-0 fs-6 text-secondary"><i class="bi bi-pencil"></i> <fcp:PopupHeader runat="server" meta:resourcekey="lblRenameFileFolder" Text="Rename File" /></h3>
-            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="$find(this).get_element().closest('.PopupContainer').style.display='none'; return false;">
+            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="return fcpCloseModal(this);">
                 <i class="bi bi-x-lg" aria-hidden="true"></i>
                 <span class="ms-1">Close</span>
             </button>
@@ -420,7 +420,7 @@
         <div class="widget-content Popup">
         <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
             <h3 class="m-0 fs-6 text-secondary"><i class="bi bi-people"></i> <fcp:PopupHeader runat="server" meta:resourcekey="lblPermissions" Text="File/Folder Permissions" /></h3>
-            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="$find(this).get_element().closest('.PopupContainer').style.display='none'; return false;">
+            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="return fcpCloseModal(this);">
                 <i class="bi bi-x-lg" aria-hidden="true"></i>
                 <span class="ms-1">Close</span>
             </button>

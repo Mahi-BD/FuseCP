@@ -38,7 +38,7 @@ namespace FuseCP.Portal {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlTable tblFolder;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl tblFolder;
         
         /// <summary>
         /// lblSitePath control.
@@ -101,7 +101,7 @@ namespace FuseCP.Portal {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlTableRow rowDedicatedPool;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl rowDedicatedPool;
         
         /// <summary>
         /// chkDedicatedPool control.
@@ -218,7 +218,7 @@ namespace FuseCP.Portal {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlTable tblRedirect;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl tblRedirect;
         
         /// <summary>
         /// txtRedirectUrl control.

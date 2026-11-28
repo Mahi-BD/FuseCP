@@ -50,6 +50,25 @@ namespace FuseCP.Portal
         }
 
 
+        // On postbacks the framework restored these LinkButtons without their
+        // child markup (icon + Localize), so they rendered as empty green boxes.
+        // Writing the content as Text on every request makes them independent
+        // of whatever view state brings back.
+        protected override void OnPreRender(EventArgs e)
+        {
+            base.OnPreRender(e);
+            btnSaveExit.Text = ButtonHtml("bi-check-lg", "btnSaveExit.Text", "Save Changes and Exit");
+            btnSave.Text = ButtonHtml("bi-floppy", "btnSave.Text", "Save Changes");
+        }
+
+        private string ButtonHtml(string icon, string key, string fallback)
+        {
+            string text = GetLocalizedString(key);
+            if (String.IsNullOrEmpty(text)) text = fallback;
+            return "<i class=\"bi " + icon + "\" aria-hidden=\"true\"></i><span class=\"ms-1\">" +
+                System.Web.HttpUtility.HtmlEncode(text) + "</span>";
+        }
+
         public event EventHandler SaveClick = null;
         protected void btnSave_Click(object sender, EventArgs e)
         {

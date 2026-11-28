@@ -73,13 +73,13 @@
                     </ItemTemplate>
                 </asp:TemplateField>
                 <asp:BoundField DataField="PackagesNumber" SortExpression="PackagesNumber" HeaderText="gvUsersSpaces"></asp:BoundField>
-                <asp:TemplateField SortExpression="StatusID" HeaderText="gvUsersStatus">
-                    <ItemStyle Wrap="False"></ItemStyle>
+                <asp:TemplateField SortExpression="StatusID" HeaderText="gvUsersStatus" HeaderStyle-CssClass="text-end">
+                    <ItemStyle Wrap="False" CssClass="text-end"></ItemStyle>
                     <ItemTemplate>
                         <%# PanelFormatter.GetAccountStatusName((int)Eval("StatusID"))%>
                     </ItemTemplate>
                 </asp:TemplateField>
-                <asp:TemplateField ItemStyle-Wrap="false">
+                <asp:TemplateField ItemStyle-Wrap="false" ItemStyle-CssClass="fcp-col-min" HeaderStyle-CssClass="fcp-col-min">
                     <ItemTemplate>
                         <uc4:Comments id="Comments1" runat="server" Comments='<%# Eval("Comments") %>'></uc4:Comments>
                     </ItemTemplate>

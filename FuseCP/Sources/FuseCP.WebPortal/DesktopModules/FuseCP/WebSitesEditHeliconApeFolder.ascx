@@ -57,7 +57,7 @@
         <div class="widget-content Popup">
         <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
             <h3 class="m-0 fs-6 text-secondary"><i class="bi bi-list"></i> <fcp:PopupHeader runat="server" meta:resourcekey="lblDebuggingPageLink" Text="Debugging Page Link" /></h3>
-            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="$find(this).get_element().closest('.PopupContainer').style.display='none'; return false;">
+            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="return fcpCloseModal(this);">
                 <i class="bi bi-x-lg" aria-hidden="true"></i>
                 <span class="ms-1">Close</span>
             </button>

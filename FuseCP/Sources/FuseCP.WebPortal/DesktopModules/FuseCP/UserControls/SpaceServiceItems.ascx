@@ -12,7 +12,7 @@
         <asp:LinkButton ID="btnAddItembtn" runat="server" CssClass="btn btn-primary" OnClick="btnAddItem_Click" >
             <i class="bi bi-plus-lg">&nbsp;</i>&nbsp;<asp:Localize id="btnAddItem" runat="server" meta:resourcekey="btnAddItem" Text="btnAddItem"/>
         </asp:LinkButton>
-         &nbsp;<asp:CheckBox ID="chkRecursive" runat="server" Text="Show Nested Spaces Items" meta:resourcekey="chkRecursive" AutoPostBack="true" Checked="True" CssClass="Normal" />
+        <asp:CheckBox ID="chkRecursive" runat="server" Text="Show Nested Spaces Items" meta:resourcekey="chkRecursive" AutoPostBack="true" Checked="True" CssClass="Normal" />
      </div>
       </div>
     <div class="card-body">

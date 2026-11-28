@@ -31,7 +31,7 @@
             <h3 class="m-0 fs-6 text-secondary"><i class="bi bi-list"></i>
                 <fcp:PopupHeader runat="server" meta:resourcekey="WDeployBuildPublishingProfileWizard" />
             </h3>
-            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="$find(this).get_element().closest('.PopupContainer').style.display='none'; return false;">
+            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="return fcpCloseModal(this);">
                 <i class="bi bi-x-lg" aria-hidden="true"></i>
                 <span class="ms-1">Close</span>
             </button>
@@ -105,61 +105,41 @@
     BackgroundCssClass="modalBackground" DropShadow="false" CancelControlID="PubProfileWizardCancelButton" />
 <div class="card-body form-horizontal fcp-modern-page">
     <fcp:SimpleMessageBox ID="messageBox" runat="server" EnableViewState="false" />
-    <div class="row">
-        <div class="col-md-8">
-            <div class="card">
-                <div class="card-header">
-                    <div class="row">
-                        <div class="col-md-4 fcp-pt-6">
-                            <asp:HyperLink ID="lnkSiteName" runat="server" NavigateUrl="#" CssClass="card-title" Target="_blank">domain.com</asp:HyperLink>
-                        </div>
-                        <div class="col-md-4 padding-top-sm">
-                            <asp:Panel ID="sharedIP" runat="server">
-                                <asp:Localize ID="locSharedIPAddress" runat="server" meta:resourcekey="locSharedIPAddress" Text="IP address: Shared" />
-                                <asp:Label ID="lblSharedIP" runat="server" />
-                                &nbsp;&nbsp;&nbsp;
-                               
-                               
-
-                                <asp:LinkButton ID="cmdSwitchToDedicatedIP" meta:resourcekey="cmdSwitchToDedicatedIP" runat="server" Text="Switch to dedicated IP" OnClick="cmdSwitchToDedicatedIP_Click"></asp:LinkButton>
-                            </asp:Panel>
-                            <asp:Panel ID="dedicatedIP" runat="server">
-                                <asp:Localize ID="locDedicatedIPAddress" runat="server" meta:resourcekey="locDedicatedIPAddress" Text="IP address:" />
-                                <asp:Literal ID="litIPAddress" runat="server"></asp:Literal>
-                                &nbsp;&nbsp;&nbsp;
-                               
-                               
-
-                                <asp:LinkButton ID="cmdSwitchToSharedIP" meta:resourcekey="cmdSwitchToSharedIP" runat="server" Text="Switch to shared IP" OnClick="cmdSwitchToSharedIP_Click"></asp:LinkButton>
-                            </asp:Panel>
-                            <asp:Panel ID="switchToDedicatedIP" runat="server" Visible="false">
-                                <asp:Localize ID="locSelectIPAddress" runat="server" meta:resourcekey="locSelectIPAddress" Text="Select IP address:" />
-                                <asp:DropDownList ID="ddlIpAddresses" runat="server" CssClass="form-control"></asp:DropDownList>
-                                &nbsp;
-                               
-                               
-
-                                <asp:LinkButton ID="cmdApplyDedicatedIP" meta:resourcekey="cmdApplyDedicatedIP" runat="server" Text="Apply" OnClick="cmdApplyDedicatedIP_Click"></asp:LinkButton>
-                                &nbsp;
-                               
-                               
-
-                                <asp:LinkButton ID="cmdCancelDedicatedIP" meta:resourcekey="cmdCancelDedicatedIP" runat="server" Text="Cancel" OnClick="cmdCancelDedicatedIP_Click"></asp:LinkButton>
-                            </asp:Panel>
-                        </div>
-                        <div class="col-md-4 text-end">
-
-                            <asp:LinkButton ID="btnAddPointer" runat="server" CssClass="btn btn-primary" OnClick="btnAddPointer_Click">
-                               
-<i class="bi bi-plus-lg">&nbsp;</i>&nbsp;<asp:Localize runat="server" meta:resourcekey="btnAddPointer" />
-                            </asp:LinkButton>
-                        </div>
-
+    <div class="fcp-site-top">
+        <div class="fcp-site-card">
+            <div class="fcp-site-head">
+                <span class="fcp-site-avatar"><i class="bi bi-globe2" aria-hidden="true"></i></span>
+                <div class="fcp-site-ident">
+                    <asp:HyperLink ID="lnkSiteName" runat="server" NavigateUrl="#" CssClass="fcp-site-name" Target="_blank">domain.com</asp:HyperLink>
+                    <div class="fcp-site-ip">
+                        <asp:Panel ID="sharedIP" runat="server" CssClass="fcp-site-ip-row">
+                            <i class="bi bi-hdd-network" aria-hidden="true"></i>
+                            <asp:Localize ID="locSharedIPAddress" runat="server" meta:resourcekey="locSharedIPAddress" Text="IP address: Shared" />
+                            <asp:Label ID="lblSharedIP" runat="server" CssClass="fcp-site-ip-value" />
+                            <asp:LinkButton ID="cmdSwitchToDedicatedIP" meta:resourcekey="cmdSwitchToDedicatedIP" runat="server" Text="Switch to dedicated IP" OnClick="cmdSwitchToDedicatedIP_Click" CssClass="fcp-site-ip-link"></asp:LinkButton>
+                        </asp:Panel>
+                        <asp:Panel ID="dedicatedIP" runat="server" CssClass="fcp-site-ip-row">
+                            <i class="bi bi-hdd-network" aria-hidden="true"></i>
+                            <asp:Localize ID="locDedicatedIPAddress" runat="server" meta:resourcekey="locDedicatedIPAddress" Text="IP address:" />
+                            <span class="fcp-site-ip-value"><asp:Literal ID="litIPAddress" runat="server"></asp:Literal></span>
+                            <asp:LinkButton ID="cmdSwitchToSharedIP" meta:resourcekey="cmdSwitchToSharedIP" runat="server" Text="Switch to shared IP" OnClick="cmdSwitchToSharedIP_Click" CssClass="fcp-site-ip-link"></asp:LinkButton>
+                        </asp:Panel>
+                        <asp:Panel ID="switchToDedicatedIP" runat="server" Visible="false" CssClass="fcp-site-ip-row">
+                            <asp:Localize ID="locSelectIPAddress" runat="server" meta:resourcekey="locSelectIPAddress" Text="Select IP address:" />
+                            <asp:DropDownList ID="ddlIpAddresses" runat="server" CssClass="form-select form-select-sm fcp-site-ip-select"></asp:DropDownList>
+                            <asp:LinkButton ID="cmdApplyDedicatedIP" meta:resourcekey="cmdApplyDedicatedIP" runat="server" Text="Apply" OnClick="cmdApplyDedicatedIP_Click" CssClass="btn btn-sm btn-primary"></asp:LinkButton>
+                            <asp:LinkButton ID="cmdCancelDedicatedIP" meta:resourcekey="cmdCancelDedicatedIP" runat="server" Text="Cancel" OnClick="cmdCancelDedicatedIP_Click" CssClass="btn btn-sm btn-secondary fcp-btn-neutral"></asp:LinkButton>
+                        </asp:Panel>
                     </div>
-
-
                 </div>
-
+                <div class="fcp-site-actions">
+                    <asp:LinkButton ID="btnAddPointer" runat="server" CssClass="btn btn-primary" OnClick="btnAddPointer_Click">
+                        <i class="bi bi-plus-lg" aria-hidden="true"></i>&nbsp;<asp:Localize runat="server" meta:resourcekey="btnAddPointer" />
+                    </asp:LinkButton>
+                </div>
+            </div>
+            <div class="fcp-site-pointers">
+                <div class="fcp-site-pointers-label">Domain pointers</div>
                 <asp:GridView ID="gvPointers" runat="server" EnableViewState="True" AutoGenerateColumns="false"
                     ShowHeader="false" CssSelectorClass="NormalGridView" EmptyDataText="gvPointers"
                     DataKeyNames="DomainID" OnRowDeleting="gvPointers_RowDeleting">
@@ -167,74 +147,54 @@
                         <asp:TemplateField HeaderText="gvPointersName">
                             <ItemStyle Wrap="false"></ItemStyle>
                             <ItemTemplate>
-                                <asp:HyperLink ID="lnkPointer" runat="server" NavigateUrl='<%# "http://" + (string)Eval("DomainName") % CssClass="fcp-pt-7">'
-                                    Target="_blank"><%# Eval("DomainName") %></asp:HyperLink>
-
-                                <asp:LinkButton runat="server" ID="cmdDeletePointer" CommandName='delete' CommandArgument='<%# Eval("DomainId") %>' Visible='<%# !(bool)Eval("IsPreviewDomain") %>' CssClass="btn btn-danger float-end" OnClientClick="return confirm('Remove pointer?');">&nbsp;<i class="bi bi-trash">&nbsp;</i></asp:LinkButton>
-
+                                <div class="fcp-pointer">
+                                    <i class="bi bi-link-45deg" aria-hidden="true"></i>
+                                    <asp:HyperLink ID="lnkPointer" runat="server" NavigateUrl='<%# "http://" + (string)Eval("DomainName") %>'
+                                        Target="_blank" CssClass="fcp-pointer-name"><%# Eval("DomainName") %></asp:HyperLink>
+                                    <asp:LinkButton runat="server" ID="cmdDeletePointer" CommandName='delete' CommandArgument='<%# Eval("DomainId") %>' Visible='<%# !(bool)Eval("IsPreviewDomain") %>'
+                                        CssClass="btn btn-sm fcp-pointer-del" ToolTip="Remove pointer" OnClientClick="return confirm('Remove pointer?');"><i class="bi bi-trash" aria-hidden="true"></i></asp:LinkButton>
+                                </div>
                             </ItemTemplate>
                         </asp:TemplateField>
                     </Columns>
                 </asp:GridView>
             </div>
         </div>
-        <div class="col-md-4">
-            <div class="alert alert-info">
-                <table class="table table-borderless align-middle mb-0 w-100">
-                    <tr>
-                        <td>
-                            <asp:Label ID="lblWebsiteStatus" runat="server" meta:resourcekey="lblWebsiteStatus" Text="Website Status"></asp:Label>
-                        </td>
-                        <td class="MediumBold">
-                            <asp:Literal ID="litStatus" runat="server"></asp:Literal>
-                        </td>
-                        <td class="text-end margin-bottom-xs">
-                            <asp:LinkButton ID="cmdStart" CssClass="btn btn-sm btn-success btn-circle" runat="server" CommandName="Started" OnClick="cmdChangeState_Click">
-                                &nbsp;<i class="bi bi-play"></i>&nbsp;
-                           
-                            </asp:LinkButton>
-                            <asp:LinkButton ID="cmdPause" CssClass="btn btn-sm btn-warning btn-circle" runat="server" CommandName="Paused" OnClick="cmdChangeState_Click">
-                                &nbsp;<i class="bi bi-pause-fill"></i>&nbsp;
-                           
-                            </asp:LinkButton>
-                            <asp:LinkButton ID="cmdContinue" CssClass="btn btn-sm btn-success btn-circle" runat="server" CommandName="Continuing" OnClick="cmdChangeState_Click">
-                                &nbsp;<i class="bi bi-skip-forward-fill"></i>&nbsp;
-                           
-                            </asp:LinkButton>
-                            <asp:LinkButton ID="cmdStop" CssClass="btn btn-sm btn-danger btn-circle" runat="server" CommandName="Stopped" OnClick="cmdChangeState_Click">
-                                &nbsp;<i class="bi bi-stop-fill"></i>&nbsp;
-                           
-                            </asp:LinkButton>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="padding-top-sm">
-                            <asp:Label ID="lblAppPoolStatus" runat="server" meta:resourcekey="lblAppPoolStatus" Text="App Pool Status"></asp:Label>
-                        </td>
-                        <td class="MediumBold padding-top-sm">
-                            <asp:Literal ID="litAppPoolStatus" runat="server"></asp:Literal>
-                        </td>
-                        <td class="padding-top-sm">
-                            <asp:Panel runat="server" ID="AppPoolRestartPanel" CssClass="float-end">
-                                <asp:LinkButton ID="cmdAppPoolStart" CssClass="btn btn-sm btn-success btn-circle" runat="server" CommandName="Started" OnClick="cmdAppPoolChangeState_Click">
-                                    &nbsp;<i class="bi bi-play"></i>&nbsp;
-                               
-                                </asp:LinkButton>
-                                <asp:LinkButton ID="cmdAppPoolRecycle" CssClass="btn btn-sm btn-warning btn-circle" runat="server" CommandName="Recycle" OnClick="cmdAppPoolChangeState_Click">
-                                    &nbsp;<i class="bi bi-arrow-clockwise"></i>&nbsp;
-                               
-                                </asp:LinkButton>
-                                <asp:LinkButton ID="cmdAppPoolStop" CssClass="btn btn-sm btn-danger btn-circle" runat="server" CommandName="Stopped" OnClick="cmdAppPoolChangeState_Click">
-                                    &nbsp;<i class="bi bi-stop-fill"></i>&nbsp;
-                               
-                                </asp:LinkButton>
-                            </asp:Panel>
-                        </td>
-                    </tr>
-                </table>
+
+        <div class="fcp-site-status">
+            <div class="fcp-site-status-row">
+                <div class="fcp-site-status-text">
+                    <asp:Label ID="lblWebsiteStatus" runat="server" meta:resourcekey="lblWebsiteStatus" Text="Website Status" CssClass="fcp-site-status-label"></asp:Label>
+                    <span class="fcp-state"><asp:Literal ID="litStatus" runat="server"></asp:Literal></span>
+                </div>
+                <div class="fcp-site-status-btns">
+                    <asp:LinkButton ID="cmdStart" CssClass="btn btn-sm fcp-state-btn is-start" runat="server" CommandName="Started" OnClick="cmdChangeState_Click" ToolTip="Start"><i class="bi bi-play-fill"></i></asp:LinkButton>
+                    <asp:LinkButton ID="cmdPause" CssClass="btn btn-sm fcp-state-btn is-pause" runat="server" CommandName="Paused" OnClick="cmdChangeState_Click" ToolTip="Pause"><i class="bi bi-pause-fill"></i></asp:LinkButton>
+                    <asp:LinkButton ID="cmdContinue" CssClass="btn btn-sm fcp-state-btn is-start" runat="server" CommandName="Continuing" OnClick="cmdChangeState_Click" ToolTip="Continue"><i class="bi bi-skip-forward-fill"></i></asp:LinkButton>
+                    <asp:LinkButton ID="cmdStop" CssClass="btn btn-sm fcp-state-btn is-stop" runat="server" CommandName="Stopped" OnClick="cmdChangeState_Click" ToolTip="Stop"><i class="bi bi-stop-fill"></i></asp:LinkButton>
+                </div>
+            </div>
+            <div class="fcp-site-status-row">
+                <div class="fcp-site-status-text">
+                    <asp:Label ID="lblAppPoolStatus" runat="server" meta:resourcekey="lblAppPoolStatus" Text="App Pool Status" CssClass="fcp-site-status-label"></asp:Label>
+                    <span class="fcp-state"><asp:Literal ID="litAppPoolStatus" runat="server"></asp:Literal></span>
+                </div>
+                <asp:Panel runat="server" ID="AppPoolRestartPanel" CssClass="fcp-site-status-btns">
+                    <asp:LinkButton ID="cmdAppPoolStart" CssClass="btn btn-sm fcp-state-btn is-start" runat="server" CommandName="Started" OnClick="cmdAppPoolChangeState_Click" ToolTip="Start"><i class="bi bi-play-fill"></i></asp:LinkButton>
+                    <asp:LinkButton ID="cmdAppPoolRecycle" CssClass="btn btn-sm fcp-state-btn is-pause" runat="server" CommandName="Recycle" OnClick="cmdAppPoolChangeState_Click" ToolTip="Recycle"><i class="bi bi-arrow-clockwise"></i></asp:LinkButton>
+                    <asp:LinkButton ID="cmdAppPoolStop" CssClass="btn btn-sm fcp-state-btn is-stop" runat="server" CommandName="Stopped" OnClick="cmdAppPoolChangeState_Click" ToolTip="Stop"><i class="bi bi-stop-fill"></i></asp:LinkButton>
+                </asp:Panel>
             </div>
         </div>
     </div>
+    <script type="text/javascript">
+        (function () {
+            document.querySelectorAll('.fcp-site-status .fcp-state').forEach(function (s) {
+                var t = (s.textContent || '').trim().toLowerCase();
+                s.classList.add(/start|running|continu/.test(t) ? 'is-ok' : /stop/.test(t) ? 'is-bad' : /pause|recycl/.test(t) ? 'is-warn' : 'is-muted');
+            });
+        })();
+    </script>
     <div class="fcp-modern-tabs">
         <ul class="fcp-modern-nav-tabs nav nav-tabs" role="tablist">
             <asp:DataList ID="dlTabs" runat="server" RepeatDirection="Horizontal" OnSelectedIndexChanged="dlTabs_SelectedIndexChanged"
@@ -666,19 +626,15 @@
 
 
 </div>
-<div class="card-footer">
-    <div class="row">
-        <div class="col-md-6">
-            <asp:LinkButton ID="btnDelete" CssClass="btn btn-danger" runat="server" CausesValidation="false" OnClientClick="return confirm('Delete this web site?');" OnClick="btnDelete_Click">
-               
-<i class="bi bi-trash">&nbsp;</i>&nbsp;<asp:Localize runat="server" meta:resourcekey="btnDeleteText" />
-            </asp:LinkButton>&nbsp;&nbsp;
-            <asp:CheckBox ID="chkDeleteWebsiteDirectory" runat="server" Text="Delete Website Directory?" AutoPostBack="false" meta:resourcekey="chkDeleteWebsiteDirectory" />
-
-        </div>
-        <div class="col-md-6 text-end">
-            <uc8:ItemButtonPanel id="buttonPanel" runat="server" ValidationGroup="EditMailbox"
-                OnSaveClick="btnSave_Click" OnSaveExitClick="btnSaveExit_Click" />
-        </div>
+<div class="card-footer fcp-site-footer">
+    <div class="fcp-site-footer-danger">
+        <asp:LinkButton ID="btnDelete" CssClass="btn btn-danger" runat="server" CausesValidation="false" OnClientClick="return confirm('Delete this web site?');" OnClick="btnDelete_Click">
+            <i class="bi bi-trash" aria-hidden="true"></i>&nbsp;<asp:Localize runat="server" meta:resourcekey="btnDeleteText" />
+        </asp:LinkButton>
+        <asp:CheckBox ID="chkDeleteWebsiteDirectory" runat="server" Text="Delete Website Directory?" AutoPostBack="false" meta:resourcekey="chkDeleteWebsiteDirectory" />
+    </div>
+    <div class="fcp-site-footer-save">
+        <uc8:ItemButtonPanel id="buttonPanel" runat="server" ValidationGroup="EditMailbox"
+            OnSaveClick="btnSave_Click" OnSaveExitClick="btnSaveExit_Click" />
     </div>
 </div>

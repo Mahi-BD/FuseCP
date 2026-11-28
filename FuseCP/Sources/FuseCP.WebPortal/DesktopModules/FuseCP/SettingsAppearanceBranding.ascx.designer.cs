@@ -31,6 +31,11 @@ namespace FuseCP.Portal {
         /// txtLogoImageURL control.
         /// </summary>
         protected global::System.Web.UI.WebControls.TextBox txtLogoImageURL;
+
+        /// <summary>
+        /// fileLogo control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.FileUpload fileLogo;
         
         /// <summary>
         /// lblDemoMessage control.

@@ -264,6 +264,53 @@
         syncThemeButtons();
     }
 
+    // ------------------------------------------------------- modal close --
+    // Closes a legacy popup panel (ModalPopupExtender or plain .PopupContainer)
+    // together with its grey background. Header "X / Close" buttons used to call
+    // $find(this), which returns null for a plain element, so they did nothing.
+    function closeModal(el) {
+        if (!el || !el.closest) return false;
+        var panel = el.closest('.PopupContainer') || el.closest('.fcp-modal') || el.closest('.modalPopup');
+        if (!panel) return false;
+        var done = false;
+        if (window.Sys && Sys.Application && Sys.Application.getComponents) {
+            var comps = Sys.Application.getComponents();
+            for (var i = 0; i < comps.length; i++) {
+                var c = comps[i];
+                if (c && typeof c.get_PopupControlID === 'function' && c.get_PopupControlID() === panel.id && typeof c.hide === 'function') {
+                    c.hide();
+                    done = true;
+                }
+            }
+        }
+        if (!done) {
+            panel.style.display = 'none';
+            var bg = doc.getElementById(panel.id + '_backgroundElement') || doc.querySelector('.modalBackground');
+            if (bg && panel.id && bg.id.indexOf(panel.id) === 0) bg.style.display = 'none';
+            else {
+                var bgs = doc.querySelectorAll('.modalBackground');
+                for (var b = 0; b < bgs.length; b++) bgs[b].style.display = 'none';
+            }
+        }
+        return false;
+    }
+    window.fcpCloseModal = closeModal;
+
+    // Safety net for any other client-side close button in a modal header: run
+    // before broken inline handlers. Server-side (postback) buttons are left alone.
+    doc.addEventListener('click', function (e) {
+        var t = e.target;
+        if (!t || !t.closest) return;
+        var btn = t.closest('.fcp-modal-header .fcp-modal-close');
+        if (!btn) return;
+        var href = btn.getAttribute('href') || '';
+        var isPostback = /__doPostBack|WebForm_/.test(href) || btn.type === 'submit' || (btn.tagName === 'INPUT' && btn.type !== 'button');
+        if (isPostback) return;
+        e.preventDefault();
+        e.stopPropagation();
+        closeModal(btn);
+    }, true);
+
     // -------------------------------------------------------------- events --
     doc.addEventListener('click', function (e) {
         var t = e.target;

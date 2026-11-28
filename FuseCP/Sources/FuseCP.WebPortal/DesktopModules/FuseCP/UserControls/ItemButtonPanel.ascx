@@ -3,7 +3,6 @@
     OnClick="btnSaveExit_Click" OnClientClick="ShowProgressDialog('Updating ...');">
     <i class="bi bi-check-lg">&nbsp;</i>&nbsp;<asp:Localize runat="server" id="btnSaveExitText" meta:resourcekey="btnSaveExit"/>
 </asp:LinkButton>
-<span class="float-end">&nbsp;</span>
 <asp:LinkButton id="btnSave" runat="server"  CssClass="btn btn-success" 
     OnClick="btnSave_Click" OnClientClick="ShowProgressDialog('Updating ...');">
     <i class="bi bi-floppy">&nbsp;</i>&nbsp;<asp:Localize runat="server"  id="btnSaveText" meta:resourcekey="btnSave"/>

@@ -41,6 +41,7 @@
 <script src='<%= ResolveUrl("~/App_Themes/" + Page.Theme + "/js/bootstrap/bootstrap.js") %>'></script>
 <script src='<%= V("js/fcp-common.js") %>'></script>
 <script src='<%= V("js/fcp-shell.js") %>'></script>
+<script src='<%= V("js/fcp-mailtemplates.js") %>'></script>
 <script src='<%= ResolveUrl("~/App_Themes/" + Page.Theme + "/js/fcp-charts.js") %>'></script>
 <script src='<%= ResolveUrl("~/App_Themes/" + Page.Theme + "/js/fcp-elements.js") %>'></script>
 <script src='<%= ResolveUrl("~/App_Themes/" + Page.Theme + "/js/plugin/plugins.js") %>'></script>

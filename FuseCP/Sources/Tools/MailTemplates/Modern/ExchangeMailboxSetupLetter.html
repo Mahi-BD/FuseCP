@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="x-apple-disable-message-reformatting" />
+<title>Exchange mailbox setup</title>
+<style type="text/css">
+  body { margin:0; padding:0; }
+  a { color:##0b6fc2; }
+  @media only screen and (max-width:620px) {
+    .fcp-wrap { width:100% !important; }
+    .fcp-pad { padding-left:22px !important; padding-right:22px !important; }
+    .fcp-kv td { display:block !important; width:auto !important; }
+    .fcp-kv td.fcp-k { border-bottom:0 !important; padding-bottom:2px !important; }
+    .fcp-kv td.fcp-v { border-top:0 !important; padding-top:2px !important; background:##f8fafc !important; }
+    .fcp-hide-sm { display:none !important; }
+    .fcp-grid th, .fcp-grid td { padding:8px 8px !important; font-size:12px !important; }
+    .fcp-grid th { letter-spacing:0 !important; font-size:10px !important; }
+    .fcp-grid td span { font-size:12px !important; word-break:break-all; }
+    .fcp-grid td { word-break:break-word; }
+  }
+</style>
+</head>
+<body style="margin:0;padding:0;background:##eef2f7;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:##eef2f7;">Connection details for your new Exchange mailbox.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:##eef2f7;">
+<tr><td align="center" style="padding:32px 12px 40px 12px;">
+<table role="presentation" class="fcp-wrap" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;">
+<tr><td style="padding:0 6px 18px 6px;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td width="34" height="34" align="center" valign="middle" style="width:34px;height:34px;background:##0b6fc2;border-radius:9px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:17px;font-weight:700;line-height:34px;color:##ffffff;">H</td><td style="padding-left:10px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:17px;font-weight:700;color:##0f172a;">Hosting Company</td></tr></table></td></tr>
+<tr><td style="background:##ffffff;border:1px solid ##e2e8f0;border-radius:14px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+<tr><td style="height:4px;line-height:4px;font-size:0;background:##0b6fc2;border-radius:14px 14px 0 0;">&nbsp;</td></tr>
+<tr><td class="fcp-pad" style="padding:32px 40px 4px 40px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+<div style="font-size:12px;line-height:16px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:##0b6fc2;">Hosted Exchange</div>
+<h1 style="margin:8px 0 0 0;font-size:24px;line-height:32px;font-weight:700;color:##0f172a;">Your mailbox is ready</h1>
+</td></tr>
+<tr><td class="fcp-pad" style="padding:4px 40px 36px 40px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:24px;color:##334155;">
+<ad:if test="#Email#"><p style="margin:20px 0 0 0;font-size:15px;line-height:24px;color:##334155;">Hello #Account.DisplayName#,</p>
+<p style="margin:16px 0 0 0;font-size:15px;line-height:24px;color:##334155;">Your Microsoft Exchange mailbox is ready. Thank you for choosing Hosting Company for hosted e-mail &mdash; here is how to connect.</p>
+</ad:if>
+<ad:if test="#not(PMM)#"><h2 style="margin:32px 0 12px 0;padding:0 0 8px 0;border-bottom:1px solid ##e2e8f0;font-size:16px;line-height:24px;font-weight:700;color:##0f172a;">Your mailbox</h2>
+<table role="presentation" class="fcp-kv" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0px 0 0 0;border:1px solid ##e2e8f0;border-radius:10px;border-collapse:separate;overflow:hidden;">
+<tr><td class="fcp-k" width="42%" valign="top" style="padding:11px 16px;background:##f8fafc;font-size:13px;line-height:20px;color:##64748b;">Username</td><td class="fcp-v" valign="top" style="padding:11px 16px;font-size:14px;line-height:20px;font-weight:600;color:##0f172a;word-break:break-word;"><span style="font-family:SFMono-Regular,Consolas,'Liberation Mono',Menlo,monospace;font-size:13px;">#Account.UserPrincipalName#</span></td></tr>
+<tr><td class="fcp-k" width="42%" valign="top" style="border-top:1px solid ##e2e8f0;padding:11px 16px;background:##f8fafc;font-size:13px;line-height:20px;color:##64748b;">E-mail address</td><td class="fcp-v" valign="top" style="border-top:1px solid ##e2e8f0;padding:11px 16px;font-size:14px;line-height:20px;font-weight:600;color:##0f172a;word-break:break-word;">#Account.PrimaryEmailAddress#</td></tr>
+<ad:if test="#PswResetUrl#"><tr><td class="fcp-k" width="42%" valign="top" style="border-top:1px solid ##e2e8f0;padding:11px 16px;background:##f8fafc;font-size:13px;line-height:20px;color:##64748b;">Set your password</td><td class="fcp-v" valign="top" style="border-top:1px solid ##e2e8f0;padding:11px 16px;font-size:14px;line-height:20px;font-weight:600;color:##0f172a;word-break:break-word;"><a href="#PswResetUrl#" target="_blank" style="color:##0b6fc2;text-decoration:none;word-break:break-all;">Create password &rarr;</a></td></tr>
+</ad:if></table>
+</ad:if>
+<h2 style="margin:32px 0 12px 0;padding:0 0 8px 0;border-bottom:1px solid ##e2e8f0;font-size:16px;line-height:24px;font-weight:700;color:##0f172a;">Webmail (Outlook on the web)</h2>
+<p style="margin:0px 0 0 0;font-size:14px;line-height:22px;color:##334155;">Read your mail from any browser:</p>
+<ad:if test="#isnotempty(OwaUrl)#"><table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:12px 0 0 0;"><tr><td align="center" bgcolor="##0b6fc2" style="border-radius:8px;background:##0b6fc2;"><a href="#OwaUrl#" target="_blank" style="display:inline-block;padding:12px 26px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:20px;font-weight:600;color:##ffffff;text-decoration:none;border-radius:8px;">Open webmail</a></td></tr></table>
+<ad:else><p style="margin:0px 0 0 0;font-size:14px;line-height:22px;color:##334155;">Ask your administrator for the webmail address.</p>
+</ad:if><h2 style="margin:32px 0 12px 0;padding:0 0 8px 0;border-bottom:1px solid ##e2e8f0;font-size:16px;line-height:24px;font-weight:700;color:##0f172a;">Outlook for Windows and Mac</h2>
+<p style="margin:0px 0 0 0;font-size:14px;line-height:22px;color:##334155;">Outlook configures itself automatically: choose <strong style="color:##0f172a;">Add account</strong> and enter your e-mail address and password.</p>
+<ad:if test="#isnotempty(AutodiscoverDomain)#"><p style="margin:8px 0 0 0;font-size:13px;line-height:20px;color:##64748b;">Autodiscover is published at <span style="font-family:SFMono-Regular,Consolas,'Liberation Mono',Menlo,monospace;font-size:13px;">#AutodiscoverDomain#</span>.</p>
+</ad:if>
+<h2 style="margin:32px 0 12px 0;padding:0 0 8px 0;border-bottom:1px solid ##e2e8f0;font-size:16px;line-height:24px;font-weight:700;color:##0f172a;">Phones and tablets (ActiveSync)</h2>
+<table role="presentation" class="fcp-kv" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0px 0 0 0;border:1px solid ##e2e8f0;border-radius:10px;border-collapse:separate;overflow:hidden;">
+<tr><td class="fcp-k" width="42%" valign="top" style="padding:11px 16px;background:##f8fafc;font-size:13px;line-height:20px;color:##64748b;">Server</td><td class="fcp-v" valign="top" style="padding:11px 16px;font-size:14px;line-height:20px;font-weight:600;color:##0f172a;word-break:break-word;"><span style="font-family:SFMono-Regular,Consolas,'Liberation Mono',Menlo,monospace;font-size:13px;">#ActiveSyncServer#</span></td></tr>
+<tr><td class="fcp-k" width="42%" valign="top" style="border-top:1px solid ##e2e8f0;padding:11px 16px;background:##f8fafc;font-size:13px;line-height:20px;color:##64748b;">Domain</td><td class="fcp-v" valign="top" style="border-top:1px solid ##e2e8f0;padding:11px 16px;font-size:14px;line-height:20px;font-weight:600;color:##0f172a;word-break:break-word;"><span style="font-family:SFMono-Regular,Consolas,'Liberation Mono',Menlo,monospace;font-size:13px;">#SamDomain#</span></td></tr>
+<tr><td class="fcp-k" width="42%" valign="top" style="border-top:1px solid ##e2e8f0;padding:11px 16px;background:##f8fafc;font-size:13px;line-height:20px;color:##64748b;">Username</td><td class="fcp-v" valign="top" style="border-top:1px solid ##e2e8f0;padding:11px 16px;font-size:14px;line-height:20px;font-weight:600;color:##0f172a;word-break:break-word;"><span style="font-family:SFMono-Regular,Consolas,'Liberation Mono',Menlo,monospace;font-size:13px;">#SamUsername#</span></td></tr>
+<tr><td class="fcp-k" width="42%" valign="top" style="border-top:1px solid ##e2e8f0;padding:11px 16px;background:##f8fafc;font-size:13px;line-height:20px;color:##64748b;">SSL</td><td class="fcp-v" valign="top" style="border-top:1px solid ##e2e8f0;padding:11px 16px;font-size:14px;line-height:20px;font-weight:600;color:##0f172a;word-break:break-word;"><span style="color:##067647;">Required &mdash; keep it switched on</span></td></tr>
+</table>
+<h2 style="margin:32px 0 12px 0;padding:0 0 8px 0;border-bottom:1px solid ##e2e8f0;font-size:16px;line-height:24px;font-weight:700;color:##0f172a;">DNS for your domain</h2>
+<p style="margin:0px 0 0 0;font-size:14px;line-height:22px;color:##334155;">To receive mail for your domain, point its MX records to:</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:12px 0 0 0;border:1px solid ##e2e8f0;border-radius:10px;border-collapse:separate;overflow:hidden;">
+<ad:foreach collection="#SmtpServers#" var="SmtpServer" index="i">
+<tr><td style="padding:10px 16px;border-bottom:1px solid ##e2e8f0;font-size:14px;line-height:20px;color:##0f172a;"><span style="font-family:SFMono-Regular,Consolas,'Liberation Mono',Menlo,monospace;font-size:13px;">#SmtpServer#</span></td></tr>
+</ad:foreach>
+</table>
+<h2 style="margin:32px 0 12px 0;padding:0 0 8px 0;border-bottom:1px solid ##e2e8f0;font-size:16px;line-height:24px;font-weight:700;color:##0f172a;">Password and account changes</h2>
+<p style="margin:0px 0 0 0;font-size:14px;line-height:22px;color:##334155;">You can change your password at any time in webmail or in the <a href="https://panel.hostingcompany.com" style="color:##0b6fc2;text-decoration:none;">control panel</a>, where you can also update your account details.</p>
+<ad:if test="#Email#"><p style="margin:24px 0 0 0;font-size:15px;line-height:24px;color:##334155;">If you have any questions, just reply to this email or write to <a href="mailto:support@hostingcompany.com" style="color:##0b6fc2;text-decoration:none;">support@hostingcompany.com</a> &mdash; we are happy to help.</p>
+<p style="margin:28px 0 0 0;font-size:15px;line-height:24px;color:##334155;">Best regards,<br /><strong style="color:##0f172a;">The Hosting Company team</strong></p>
+</ad:if>
+
+</td></tr>
+</table>
+</td></tr>
+<tr><td style="padding:22px 16px 0 16px;text-align:center;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:12px;line-height:19px;color:##64748b;">
+Need help? Contact us at <a href="mailto:support@hostingcompany.com" style="color:##0b6fc2;text-decoration:none;">support@hostingcompany.com</a><br />
+<a href="https://hostingcompany.com" style="color:##64748b;text-decoration:none;">Hosting Company</a> &middot; <a href="https://panel.hostingcompany.com" style="color:##64748b;text-decoration:none;">Control panel</a><br />
+<span style="color:##94a3b8;">This message was sent automatically by the hosting control panel.</span>
+</td></tr>
+</table>
+</td></tr>
+</table>
+</body>
+</html>
