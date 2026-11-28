@@ -11,6 +11,31 @@ FuseCP is a complete, open-source control panel for Cloud Computing Companies an
 
 ---
 
+## Screenshots
+
+The new portal look (light and dark themes, phone-friendly). It's on the
+[`ui-redesign`](../../tree/ui-redesign) branch and in the
+[Portal UI Redesign release](../../releases); see the
+[full guide](../../blob/ui-redesign/docs/ui-redesign/README.md).
+
+![Web Site Properties](docs/screenshots/06-web-site-properties.png)
+
+| Sign-in | Sign-in (dark) |
+| --- | --- |
+| ![Sign-in](docs/screenshots/01-sign-in.png) | ![Sign-in dark theme](docs/screenshots/01b-sign-in-dark.png) |
+| **Account home** | **Web sites list** |
+| ![Account home](docs/screenshots/02-account-home.png) | ![Web sites list](docs/screenshots/04-web-sites-list.png) |
+| **Folder picker** | **Web Site Properties (dark)** |
+| ![Folder picker](docs/screenshots/07-folder-picker.png) | ![Web Site Properties dark theme](docs/screenshots/12-web-site-properties-dark.png) |
+| **Mail template editor** | **Appearance & Branding** |
+| ![Mail template editor](docs/screenshots/09-mail-template-editor.png) | ![Appearance and branding](docs/screenshots/10-appearance-branding.png) |
+| **Edit Hosting Plan** | **E-mail template** |
+| ![Edit hosting plan](docs/screenshots/08-edit-hosting-plan.png) | ![Account summary e-mail](docs/screenshots/14-email-account-summary.png) |
+
+<p align="center"><img src="docs/screenshots/13-phone-web-sites.png" alt="Web sites on a phone" width="300"></p>
+
+---
+
 ## What can FuseCP manage?
 
 | Category | Services |
