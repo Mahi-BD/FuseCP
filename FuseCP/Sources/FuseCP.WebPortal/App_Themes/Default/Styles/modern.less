@@ -4083,3 +4083,106 @@ html body .fcp-auth-panel > .card > .card-header .card-title {
     &::before { display: none !important; }
     > span { font-size: 1.5rem; line-height: 2rem; }
 }
+
+// ---------------------------------------------------------------------------
+// Web Site Properties › AI / MCP tab (WebSitesMcpControl.ascx)
+// ---------------------------------------------------------------------------
+.fcp-mcp {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    .fcp-mcp-intro {
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+    }
+    .fcp-mcp-intro-icon {
+        flex: 0 0 44px;
+        height: 44px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.35rem;
+        color: var(--fcp-accent);
+        background: var(--fcp-surface-h);
+    }
+    .fcp-mcp-title { font-size: 1.05rem; font-weight: 600; color: var(--fcp-text-hi); margin: 2px 0 4px; }
+    .fcp-mcp-lead { margin: 0; color: var(--fcp-text); max-width: 78ch; line-height: 1.55; }
+    .fcp-mcp-status { margin-left: auto; padding-top: 4px; }
+    .fcp-mcp-badge { font-size: .78rem; font-weight: 600; padding: 6px 10px; border-radius: 999px; white-space: nowrap; }
+    .fcp-mcp-badge .bi { font-size: .55rem; vertical-align: 2px; }
+    .fcp-mcp-badge-on { background: #dcfae6; color: #067647; }
+    .fcp-mcp-badge-off { background: var(--fcp-surface-alt); color: var(--fcp-text); border: 1px solid var(--fcp-border); }
+
+    .fcp-mcp-token-alert { margin: 0; display: block !important; }
+    .fcp-mcp-token-alert .input-group { max-width: 760px; }
+    .fcp-mcp-token-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+
+    .fcp-mcp-card > .card-header { font-weight: 600; color: var(--fcp-text-hi); }
+    .fcp-mcp-facts {
+        display: grid;
+        grid-template-columns: max-content 1fr;
+        gap: 4px 16px;
+        margin: 0 0 16px;
+        font-size: .875rem;
+        dt { font-weight: 500; color: var(--fcp-text); }
+        dd { margin: 0; color: var(--fcp-text-hi); word-break: break-all; }
+    }
+
+    .fcp-mcp-client-tabs {
+        gap: 4px;
+        margin-bottom: 12px;
+        flex-wrap: wrap;
+        .nav-link {
+            border: 1px solid var(--fcp-border);
+            background: var(--fcp-surface);
+            color: var(--fcp-text);
+            font-size: .82rem;
+            padding: 5px 12px;
+            border-radius: 999px;
+        }
+        .nav-link.active { background: var(--fcp-accent); border-color: var(--fcp-accent); color: #fff; }
+    }
+    .fcp-mcp-client-pane p { font-size: .875rem; margin-bottom: 8px; }
+    .fcp-mcp-steps { font-size: .875rem; padding-left: 1.25rem; margin-bottom: 10px; li { margin-bottom: 4px; } }
+    .fcp-mcp-client-pane .fcp-mcp-hint.text-warning-emphasis { margin-top: 8px; }
+    .fcp-mcp-code {
+        font-family: @fcp-mono;
+        font-size: .78rem;
+        line-height: 1.5;
+        background: #0f1b2d;
+        color: #d7e3f4;
+        border-radius: 8px;
+        padding: 12px 14px;
+        margin-bottom: 8px;
+        white-space: pre-wrap;
+        word-break: break-all;
+        max-height: 260px;
+        overflow: auto;
+    }
+    .fcp-mcp-clients { margin-bottom: 16px; }
+
+    .fcp-mcp-scopes { display: flex; flex-direction: column; gap: 2px; margin-bottom: 16px; }
+    .fcp-mcp-scope {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 8px 10px;
+        border-radius: 8px;
+        cursor: pointer;
+        &:hover { background: var(--fcp-surface-alt); }
+        input[type=checkbox] { margin-top: 3px; width: 16px; height: 16px; flex: 0 0 16px; }
+        > span { display: flex; flex-direction: column; }
+        strong { font-weight: 600; color: var(--fcp-text-hi); font-size: .9rem; }
+        small { color: var(--fcp-text); font-size: .8rem; }
+    }
+    .fcp-mcp-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .fcp-mcp-hint { font-size: .8rem; color: var(--fcp-text); margin-top: 8px; }
+}
+@media (max-width: 575.98px) {
+    .fcp-mcp .fcp-mcp-intro { flex-wrap: wrap; }
+    .fcp-mcp .fcp-mcp-status { margin-left: 0; }
+    .fcp-mcp .fcp-mcp-actions .btn { flex: 1 1 100%; }
+}

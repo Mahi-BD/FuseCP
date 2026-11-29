@@ -549,6 +549,34 @@ namespace FuseCP.EnterpriseServer
         {
             return WebServerController.InstallCertificate(certificate, siteItemId);
         }
+        #region AI / MCP access
+
+        [WebMethod]
+        public SystemSettings GetMcpAccess(int siteItemId)
+        {
+            return new McpAccessController(this).GetMcpAccess(siteItemId);
+        }
+
+        [WebMethod]
+        public StringResultObject EnableMcpAccess(int siteItemId, string scopes)
+        {
+            return new McpAccessController(this).EnableMcpAccess(siteItemId, scopes);
+        }
+
+        [WebMethod]
+        public ResultObject UpdateMcpScopes(int siteItemId, string scopes)
+        {
+            return new McpAccessController(this).UpdateMcpScopes(siteItemId, scopes);
+        }
+
+        [WebMethod]
+        public ResultObject DisableMcpAccess(int siteItemId)
+        {
+            return new McpAccessController(this).DisableMcpAccess(siteItemId);
+        }
+
+        #endregion
+
         [WebMethod]
         public ResultObject LEInstallCertificate(int siteItemId, string email)
         {

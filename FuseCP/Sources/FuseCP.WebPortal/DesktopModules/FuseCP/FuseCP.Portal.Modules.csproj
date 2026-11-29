@@ -5555,6 +5555,13 @@
         <Compile Include="WebSitesSecuredFoldersControl.ascx.designer.cs">
             <DependentUpon>WebSitesSecuredFoldersControl.ascx</DependentUpon>
         </Compile>
+        <Compile Include="WebSitesMcpControl.ascx.cs">
+            <DependentUpon>WebSitesMcpControl.ascx</DependentUpon>
+            <SubType>ASPXCodeBehind</SubType>
+        </Compile>
+        <Compile Include="WebSitesMcpControl.ascx.designer.cs">
+            <DependentUpon>WebSitesMcpControl.ascx</DependentUpon>
+        </Compile>
         <Compile Include="WebsitesSSL.ascx.cs">
             <DependentUpon>WebsitesSSL.ascx</DependentUpon>
             <SubType>ASPXCodeBehind</SubType>
@@ -6900,6 +6907,7 @@
         <Content Include="WebSitesAddVirtualDir.ascx" />
         <Content Include="WebSitesEditVirtualDir.ascx" />
         <Content Include="VirtualDirectoryHomeFolderControl.ascx" />
+        <Content Include="WebSitesMcpControl.ascx" />
         <Content Include="WebsitesSSL.ascx" />
         <Content Include="LyncPhoneNumbers.ascx" />
         <Content Include="Lync\LyncAllocatePhoneNumbers.ascx" />

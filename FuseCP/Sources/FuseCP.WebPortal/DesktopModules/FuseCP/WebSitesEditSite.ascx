@@ -15,6 +15,7 @@
 <%@ Register Src="UserControls/PopupHeader.ascx" TagName="PopupHeader" TagPrefix="fcp" %>
 <%@ Register TagPrefix="fcp" Namespace="FuseCP.Portal" %>
 <%@ Register Src="WebsitesSSL.ascx" TagName="WebsitesSSL" TagPrefix="uc2" %>
+<%@ Register Src="WebSitesMcpControl.ascx" TagName="WebSitesMcpControl" TagPrefix="fcp" %>
 <%@ Register Src="UserControls/ItemButtonPanel.ascx" TagName="ItemButtonPanel" TagPrefix="uc8" %>
 
 <style type="text/css">
@@ -617,6 +618,9 @@
                 </asp:View>
                 <asp:View ID="SSL" runat="server">
                     <uc2:WebsitesSSL ID="WebsitesSSLControl" runat="server" />
+                </asp:View>
+                <asp:View ID="tabMcp" runat="server">
+                    <fcp:WebSitesMcpControl ID="webSitesMcpControl" runat="server" />
                 </asp:View>
             </asp:MultiView>
         </div>

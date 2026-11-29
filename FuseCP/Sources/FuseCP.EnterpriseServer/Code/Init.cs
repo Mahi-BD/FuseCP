@@ -23,6 +23,7 @@ namespace FuseCP.EnterpriseServer.Code
 		public static void Init(IServiceCollection services)
 		{
 			services.AddHostedService<ScheduleWorker>();
+			Mcp.McpServer.AddMcp(services);
 		}
 	}
 }

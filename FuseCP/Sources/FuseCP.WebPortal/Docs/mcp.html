@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>MCP Connection Guide</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <style>
+  :root{--bg:#f4f6fa;--surface:#fff;--text:#3b4556;--hi:#101828;--accent:#0b6fc2;--border:#e4e7ec;--code:#0f1b2d;--codetext:#d7e3f4;--inline:#eef4fc}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1117;--surface:#151c26;--text:#c3ccd7;--hi:#f1f4f8;--accent:#4ea1f0;--border:#283342;--code:#0a0f16;--inline:#1f2b3b}}
+  :root[data-theme="dark"]{--bg:#0d1117;--surface:#151c26;--text:#c3ccd7;--hi:#f1f4f8;--accent:#4ea1f0;--border:#283342;--code:#0a0f16;--inline:#1f2b3b}
+  *{box-sizing:border-box}
+  html{background:var(--bg)}
+  body{margin:0;max-width:none;padding:0;hyphens:manual;background:var(--bg);color:var(--text);font:15px/1.65 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  main{max-width:920px;margin:32px auto;padding:40px 48px;background:var(--surface);border:1px solid var(--border);border-radius:14px}
+  h1,h2,h3{color:var(--hi);line-height:1.3}
+  h1{font-size:1.9rem;margin-top:0}
+  h2{font-size:1.35rem;margin-top:2.2em;padding-top:.6em;border-top:1px solid var(--border)}
+  h3{font-size:1.08rem;margin-top:1.8em}
+  a{color:var(--accent)}
+  hr{display:none}
+  code{font-family:ui-monospace,SFMono-Regular,"Cascadia Mono",Menlo,Consolas,monospace;font-size:.86em;background:var(--inline);padding:.1em .35em;border-radius:5px;color:var(--hi)}
+  pre{background:var(--code);color:var(--codetext);padding:14px 16px;border-radius:10px;overflow:auto;font-size:.84rem;line-height:1.5}
+  pre code{background:none;padding:0;color:inherit;font-size:inherit}
+  table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.9rem;display:block;overflow-x:auto}
+  th,td{border:1px solid var(--border);padding:7px 10px;text-align:left;vertical-align:top}
+  th{background:var(--inline);color:var(--hi)}
+  blockquote{margin:1em 0;padding:10px 16px;border-left:4px solid var(--accent);background:var(--inline);border-radius:0 8px 8px 0}
+  blockquote p{margin:0}
+  @media (max-width:700px){main{margin:0;border-radius:0;border:0;padding:24px 16px}}
+  </style>
+</head>
+<body><main>
+<h1 id="connect-an-ai-assistant-to-a-web-site-with-mcp">Connect an AI
+assistant to a web site with MCP</h1>
+<p>FuseCP can expose each hosted web site to an AI assistant through the
+<strong>Model Context Protocol (MCP)</strong>. Once connected, the
+assistant can work on that one site for you: upload and download files,
+query and manage its databases, create FTP accounts, fix SSL
+certificates, switch the ASP.NET / .NET Core / PHP version and restart
+the site, all from a chat.</p>
+<p>This guide covers turning access on, connecting the common AI
+clients, what each permission allows, and how to fix common
+problems.</p>
+<hr />
+<h2 id="1-how-it-works">1. How it works</h2>
+<pre><code> AI client (Claude, ChatGPT, Gemini, Cursor, VS Code …)
+        │  HTTPS  POST /mcp   Authorization: Bearer fcpmcp_…
+        ▼
+ FuseCP portal / Enterprise Server ──► web server (IIS) · SQL Server / MySQL · FTP · Let&#39;s Encrypt</code></pre>
+<ul>
+<li>Every web site gets its <strong>own access token</strong>. A token
+only works for the site it was created for.</li>
+<li>A token carries <strong>permissions</strong> (scopes) that you
+choose: read files, change files, query databases, manage databases,
+FTP, SSL, site configuration.</li>
+<li>Calls run as the <strong>owner of the hosting space</strong>, so the
+hosting plan's quotas, the normal permission checks and the
+<strong>audit log</strong> all still apply.</li>
+<li>File access is limited to the <strong>site folder</strong> (for
+example <code>\example.com\</code>, which holds <code>wwwroot</code>).
+Databases and FTP accounts belong to the whole hosting space, so the AI
+can see and manage the space's databases and FTP accounts.</li>
+<li>FuseCP stores only a SHA-256 hash of the token. The plain token is
+<strong>shown once</strong>, when you generate it.</li>
+</ul>
+<hr />
+<h2 id="2-turn-on-ai-access-for-a-site">2. Turn on AI access for a
+site</h2>
+<ol type="1">
+<li>Sign in to the control panel and open <strong>Web Sites → <em>your
+site</em></strong>.</li>
+<li>Open the <strong>AI / MCP</strong> tab (after <em>Management</em> /
+<em>SSL</em>).</li>
+<li>Tick the permissions the AI should have (see <a
+href="#5-permissions-and-tools">section 5</a>).</li>
+<li>Click <strong>Generate access token</strong>.</li>
+<li><strong>Copy the token now.</strong> It is shown only once. The
+copy-ready setup snippets on the tab are filled in with the real token
+while it is on screen.</li>
+</ol>
+<p>On the same tab you can:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Button</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Save permissions</strong></td>
+<td>Changes what the existing token may do. The token stays the
+same.</td>
+</tr>
+<tr class="even">
+<td><strong>Regenerate token</strong></td>
+<td>Issues a new token. The old one stops working immediately.</td>
+</tr>
+<tr class="odd">
+<td><strong>Revoke access</strong></td>
+<td>Turns AI access off. Connected clients lose access immediately.</td>
+</tr>
+</tbody>
+</table>
+<p>The tab also shows when the token was created and when it was last
+used.</p>
+<hr />
+<h2 id="3-endpoint-and-token">3. Endpoint and token</h2>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>MCP server URL</td>
+<td><code>https://&lt;your-panel&gt;/mcp</code> (shown on the tab)</td>
+</tr>
+<tr class="even">
+<td>Transport</td>
+<td>Streamable HTTP (JSON responses), MCP protocol versions 2024-11-05
+to 2025-11-25</td>
+</tr>
+<tr class="odd">
+<td>Token format</td>
+<td><code>fcpmcp_&lt;siteId&gt;_&lt;43 random characters&gt;</code></td>
+</tr>
+</tbody>
+</table>
+<p>The token can be sent in any one of three ways:</p>
+<ol type="1">
+<li><strong>Header (recommended):</strong>
+<code>Authorization: Bearer fcpmcp_…</code></li>
+<li>Header <code>X-FuseCP-Mcp-Token: fcpmcp_…</code></li>
+<li><strong>In the URL:</strong>
+<code>https://&lt;your-panel&gt;/mcp/fcpmcp_…</code>. Use this only for
+web apps that cannot send headers (claude.ai, ChatGPT connectors). With
+this form <strong>the URL itself is the secret</strong>, so do not paste
+it anywhere public.</li>
+</ol>
+<blockquote>
+<p>Always use <strong>HTTPS</strong> in production. Over plain HTTP the
+token can be read on the wire.</p>
+</blockquote>
+<hr />
+<h2 id="4-connect-your-ai-client">4. Connect your AI client</h2>
+<p>In the examples below, replace
+<code>https://panel.example.com/mcp</code> and the token with the values
+from the AI / MCP tab, and <code>fusecp-example-com</code> with any name
+you like.</p>
+<h3 id="claude-code-cli">Claude Code (CLI)</h3>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">claude</span> mcp add <span class="at">--transport</span> http fusecp-example-com https://panel.example.com/mcp <span class="dt">\</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">--header</span> <span class="st">&quot;Authorization: Bearer fcpmcp_12_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx&quot;</span></span></code></pre></div>
+<p>Check it with <code>claude mcp list</code>, then ask for example
+<em>"Show me the site info"</em>. Add <code>--scope project</code> to
+share the server config with a repository. If you do, keep the token in
+an environment variable and do not commit it.</p>
+<h3 id="claude-desktop">Claude Desktop</h3>
+<p>Claude Desktop starts local (stdio) servers, so use the small
+<code>mcp-remote</code> bridge (needs <a
+href="https://nodejs.org">Node.js</a> 18+). Open <strong>Settings →
+Developer → Edit Config</strong> and add:</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;mcpServers&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;fusecp-example-com&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;command&quot;</span><span class="fu">:</span> <span class="st">&quot;npx&quot;</span><span class="fu">,</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;args&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;-y&quot;</span><span class="ot">,</span> <span class="st">&quot;mcp-remote&quot;</span><span class="ot">,</span> <span class="st">&quot;https://panel.example.com/mcp&quot;</span><span class="ot">,</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;--header&quot;</span><span class="ot">,</span> <span class="st">&quot;Authorization: Bearer fcpmcp_12_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx&quot;</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>      <span class="ot">]</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>Restart Claude Desktop. The FuseCP tools then appear under the tools
+(🔨) icon.</p>
+<h3 id="cursor">Cursor</h3>
+<p>Edit <code>~/.cursor/mcp.json</code> (all projects) or
+<code>.cursor/mcp.json</code> (one project):</p>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;mcpServers&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;fusecp-example-com&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://panel.example.com/mcp&quot;</span><span class="fu">,</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;headers&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;Authorization&quot;</span><span class="fu">:</span> <span class="st">&quot;Bearer fcpmcp_12_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx&quot;</span> <span class="fu">}</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>(The <code>npx mcp-remote</code> form from Claude Desktop also
+works.)</p>
+<h3 id="vs-code-github-copilot-agent-mode">VS Code (GitHub Copilot agent
+mode)</h3>
+<p>Create <code>.vscode/mcp.json</code>:</p>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;servers&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;fusecp-example-com&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;type&quot;</span><span class="fu">:</span> <span class="st">&quot;http&quot;</span><span class="fu">,</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://panel.example.com/mcp&quot;</span><span class="fu">,</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;headers&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;Authorization&quot;</span><span class="fu">:</span> <span class="st">&quot;Bearer fcpmcp_12_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx&quot;</span> <span class="fu">}</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>To avoid storing the token in the file, VS Code can prompt for
+it:</p>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;inputs&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="fu">{</span> <span class="dt">&quot;type&quot;</span><span class="fu">:</span> <span class="st">&quot;promptString&quot;</span><span class="fu">,</span> <span class="dt">&quot;id&quot;</span><span class="fu">:</span> <span class="st">&quot;fusecp-token&quot;</span><span class="fu">,</span> <span class="dt">&quot;description&quot;</span><span class="fu">:</span> <span class="st">&quot;FuseCP MCP token&quot;</span><span class="fu">,</span> <span class="dt">&quot;password&quot;</span><span class="fu">:</span> <span class="kw">true</span> <span class="fu">}</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;servers&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;fusecp-example-com&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;type&quot;</span><span class="fu">:</span> <span class="st">&quot;http&quot;</span><span class="fu">,</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://panel.example.com/mcp&quot;</span><span class="fu">,</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;headers&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;Authorization&quot;</span><span class="fu">:</span> <span class="st">&quot;Bearer ${input:fusecp-token}&quot;</span> <span class="fu">}</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<h3 id="windsurf-cline-zed-and-other-clients">Windsurf, Cline, Zed and
+other clients</h3>
+<p>Any client that supports remote <strong>Streamable HTTP</strong> MCP
+servers with custom headers works with the URL plus the
+<code>Authorization</code> header. Clients that only support local
+(stdio) servers can use
+<code>npx -y mcp-remote &lt;url&gt; --header "Authorization: Bearer &lt;token&gt;"</code>.</p>
+<h3 id="claudeai-web--mobile">claude.ai (web / mobile)</h3>
+<p>claude.ai adds remote servers as <strong>custom connectors</strong>
+and cannot send custom headers, so use the URL form with the token in
+the path (the <strong>claude.ai</strong> tab shows it ready to
+copy):</p>
+<pre><code>https://panel.example.com/mcp/fcpmcp_12_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</code></pre>
+<p><em>Settings → Connectors → Add custom connector</em>, paste the URL,
+leave OAuth empty.</p>
+<h3 id="chatgpt">ChatGPT</h3>
+<p>ChatGPT connects custom MCP servers in <strong>Developer
+mode</strong> (Plus, Pro, Business, Enterprise and Edu plans). It cannot
+send custom headers either, so it also uses the URL form (the
+<strong>ChatGPT</strong> tab shows it ready to copy).</p>
+<ol type="1">
+<li><em>Settings → Apps &amp; Connectors → Advanced settings</em> → turn
+on <strong>Developer mode</strong>.</li>
+<li>Back in <em>Apps &amp; Connectors</em> click
+<strong>Create</strong>. Enter a name (e.g.
+<code>demo.local hosting</code>), paste the URL as <em>MCP Server
+URL</em>, set <em>Authentication</em> to <strong>No
+authentication</strong> (the token is inside the URL), tick that you
+trust the connector and click <em>Create</em>.</li>
+<li>In a chat click <strong>+</strong> → <em>Developer mode</em> and
+select the connector. ChatGPT asks you to confirm every action that
+changes something.</li>
+</ol>
+<p>Developers using the OpenAI Responses API can pass the header instead
+of the URL token:</p>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="er">&quot;tools&quot;:</span> <span class="ot">[</span><span class="fu">{</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;type&quot;</span><span class="fu">:</span> <span class="st">&quot;mcp&quot;</span><span class="fu">,</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;server_label&quot;</span><span class="fu">:</span> <span class="st">&quot;fusecp_site&quot;</span><span class="fu">,</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;server_url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://panel.example.com/mcp&quot;</span><span class="fu">,</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;headers&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;Authorization&quot;</span><span class="fu">:</span> <span class="st">&quot;Bearer fcpmcp_12_xxxxxxxx&quot;</span> <span class="fu">},</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;require_approval&quot;</span><span class="fu">:</span> <span class="st">&quot;always&quot;</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span><span class="ot">]</span></span></code></pre></div>
+<h3 id="gemini-gemini-cli">Gemini (Gemini CLI)</h3>
+<p>Gemini CLI supports remote Streamable HTTP servers with headers.
+Run:</p>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gemini</span> mcp add <span class="at">--transport</span> http fusecp-demo-local https://panel.example.com/mcp <span class="dt">\</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">--header</span> <span class="st">&quot;Authorization: Bearer fcpmcp_12_xxxxxxxx&quot;</span></span></code></pre></div>
+<p>or add it to <code>~/.gemini/settings.json</code> (or
+<code>.gemini/settings.json</code> in a project):</p>
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;mcpServers&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;fusecp-demo-local&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;httpUrl&quot;</span><span class="fu">:</span> <span class="st">&quot;https://panel.example.com/mcp&quot;</span><span class="fu">,</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;headers&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;Authorization&quot;</span><span class="fu">:</span> <span class="st">&quot;Bearer fcpmcp_12_xxxxxxxx&quot;</span> <span class="fu">}</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>Start <code>gemini</code> and type <code>/mcp</code> to see the
+server and its tools. Note the key is <code>httpUrl</code> (Streamable
+HTTP), not <code>url</code> (that one means the older SSE transport).
+Gemini Code Assist agent mode in VS Code / JetBrains reads the same
+<code>settings.json</code>.</p>
+<blockquote>
+<p><strong>Public HTTPS needed for cloud apps.</strong> claude.ai and
+ChatGPT connect from their own servers on the internet, so the panel
+must be reachable over <strong>HTTPS</strong> with a public name. A LAN
+address such as <code>http://192.168.x.x/mcp</code> only works with
+clients running on your own computer (Claude Code, Claude Desktop,
+Cursor, VS Code, Gemini CLI). The tab shows a warning when the address
+is not public HTTPS.</p>
+</blockquote>
+<h3 id="test-with-curl">Test with curl</h3>
+<div class="sourceCode" id="cb11"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> https://panel.example.com/mcp <span class="dt">\</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">-H</span> <span class="st">&quot;Authorization: Bearer fcpmcp_12_xxxx…&quot;</span> <span class="dt">\</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">-H</span> <span class="st">&quot;Content-Type: application/json&quot;</span> <span class="dt">\</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">-d</span> <span class="st">&#39;{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;tools/call&quot;,&quot;params&quot;:{&quot;name&quot;:&quot;site_info&quot;,&quot;arguments&quot;:{}}}&#39;</span></span></code></pre></div>
+<hr />
+<h2 id="5-permissions-and-tools">5. Permissions and tools</h2>
+<p>The AI only sees the tools that the token's permissions allow.
+<code>site_info</code> is always available.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Permission (scope)</th>
+<th>Tools</th>
+<th>Allows</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>—</td>
+<td><code>site_info</code></td>
+<td>Domains, bindings, folders, state, ASP.NET/PHP version, SSL,
+available DB engines</td>
+</tr>
+<tr class="even">
+<td><strong>Read files</strong> <code>files.read</code></td>
+<td><code>files_list</code>, <code>files_read</code></td>
+<td>Browse and download files in the site folder</td>
+</tr>
+<tr class="odd">
+<td><strong>Change files</strong> <code>files.write</code></td>
+<td><code>files_write</code>, <code>files_create_folder</code>,
+<code>files_delete</code>, <code>files_move</code>,
+<code>files_copy</code>, <code>files_zip</code>,
+<code>files_unzip</code></td>
+<td>Upload, edit, rename, delete, zip and unzip</td>
+</tr>
+<tr class="even">
+<td><strong>Query databases</strong> <code>db.read</code></td>
+<td><code>db_list</code>, <code>db_query</code></td>
+<td>List databases and users; run queries <strong>with a database user's
+own login</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>Manage databases</strong> <code>db.write</code></td>
+<td><code>db_create</code>, <code>db_user_create</code>,
+<code>db_user_update</code>, <code>db_execute</code>,
+<code>db_backup</code>, <code>db_restore</code>,
+<code>db_delete</code></td>
+<td>Create and delete databases and users, change passwords and grants,
+run SQL that changes data or schema, back up and restore</td>
+</tr>
+<tr class="even">
+<td><strong>FTP accounts</strong> <code>ftp</code></td>
+<td><code>ftp_list</code>, <code>ftp_create</code>,
+<code>ftp_update</code>, <code>ftp_delete</code></td>
+<td>Manage FTP accounts whose home folder is inside this site</td>
+</tr>
+<tr class="odd">
+<td><strong>SSL certificates</strong> <code>ssl</code></td>
+<td><code>ssl_status</code>, <code>ssl_install_letsencrypt</code>,
+<code>ssl_install_pfx</code>, <code>ssl_delete</code></td>
+<td>Check expiry, issue or renew Let's Encrypt, install a PFX,
+remove</td>
+</tr>
+<tr class="even">
+<td><strong>Site configuration</strong> <code>site</code></td>
+<td><code>site_set_aspnet</code>,
+<code>site_configure_dotnet_core</code>, <code>site_set_php</code>,
+<code>site_update_settings</code>, <code>site_control</code></td>
+<td>.NET Framework version, ASP.NET Core hosting, PHP version, default
+documents and IIS options, start/stop/restart, recycle the app pool</td>
+</tr>
+</tbody>
+</table>
+<h3 id="tool-reference">Tool reference</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Tool</th>
+<th>Main arguments</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>site_info</code></td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td><code>site_control</code></td>
+<td><code>action</code>: <code>start</code> · <code>stop</code> ·
+<code>restart</code> · <code>start_pool</code> · <code>stop_pool</code>
+· <code>recycle_pool</code></td>
+</tr>
+<tr class="odd">
+<td><code>site_set_aspnet</code></td>
+<td><code>version</code>: <code>4I</code> (4.x integrated) ·
+<code>4</code> · <code>2I</code> · <code>2</code> · <code>""</code>;
+only versions allowed by the plan</td>
+</tr>
+<tr class="even">
+<td><code>site_configure_dotnet_core</code></td>
+<td><code>main_dll</code> <em>or</em> <code>process_path</code>,
+<code>hosting_model</code>
+(<code>inprocess</code>/<code>outofprocess</code>),
+<code>environment</code>, <code>env_vars</code>, <code>arguments</code>,
+<code>stdout_log</code></td>
+</tr>
+<tr class="odd">
+<td><code>site_set_php</code></td>
+<td><code>version</code> from <code>site_info.php.available</code></td>
+</tr>
+<tr class="even">
+<td><code>site_update_settings</code></td>
+<td><code>default_documents[]</code>, <code>directory_browsing</code>,
+<code>parent_paths</code>, <code>write_permissions</code>,
+<code>dynamic_compression</code>, <code>static_compression</code>,
+<code>redirect_url</code></td>
+</tr>
+<tr class="odd">
+<td><code>files_list</code></td>
+<td><code>path</code> (default <code>/</code>), <code>mask</code></td>
+</tr>
+<tr class="even">
+<td><code>files_read</code></td>
+<td><code>path</code>, <code>offset</code>, <code>length</code>,
+<code>encoding</code>
+(<code>auto</code>/<code>text</code>/<code>base64</code>); max 4 MB per
+call</td>
+</tr>
+<tr class="odd">
+<td><code>files_write</code></td>
+<td><code>path</code>, <code>content</code> <em>or</em>
+<code>content_base64</code>, <code>append</code>; max 16 MB per call,
+folders created automatically</td>
+</tr>
+<tr class="even">
+<td><code>files_create_folder</code></td>
+<td><code>path</code></td>
+</tr>
+<tr class="odd">
+<td><code>files_delete</code></td>
+<td><code>paths[]</code></td>
+</tr>
+<tr class="even">
+<td><code>files_move</code></td>
+<td><code>paths[]</code>, <code>destination</code> <em>or</em>
+<code>new_name</code> (rename)</td>
+</tr>
+<tr class="odd">
+<td><code>files_copy</code></td>
+<td><code>paths[]</code>, <code>destination</code></td>
+</tr>
+<tr class="even">
+<td><code>files_zip</code> / <code>files_unzip</code></td>
+<td><code>paths[]</code>, <code>archive</code></td>
+</tr>
+<tr class="odd">
+<td><code>db_list</code></td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td><code>db_query</code> / <code>db_execute</code></td>
+<td><code>database</code>, <code>username</code>, <code>password</code>,
+<code>sql</code>; up to 500 rows per result set</td>
+</tr>
+<tr class="odd">
+<td><code>db_create</code></td>
+<td><code>engine</code> (e.g. <code>MsSQL2022</code>,
+<code>MySQL8</code>, <code>MariaDB</code>), <code>name</code>,
+<code>users[]</code></td>
+</tr>
+<tr class="even">
+<td><code>db_user_create</code></td>
+<td><code>engine</code>, <code>username</code>, <code>password</code>,
+<code>databases[]</code></td>
+</tr>
+<tr class="odd">
+<td><code>db_user_update</code></td>
+<td><code>user</code>, <code>password</code>,
+<code>databases[]</code></td>
+</tr>
+<tr class="even">
+<td><code>db_backup</code></td>
+<td><code>database</code>, <code>folder</code> (default
+<code>backups</code>), <code>zip</code></td>
+</tr>
+<tr class="odd">
+<td><code>db_restore</code></td>
+<td><code>database</code>, <code>file</code> (a
+<code>.bak</code>/<code>.sql</code>/<code>.zip</code> in the site
+folder)</td>
+</tr>
+<tr class="even">
+<td><code>db_delete</code></td>
+<td><code>database</code> and/or <code>user</code></td>
+</tr>
+<tr class="odd">
+<td><code>ftp_create</code></td>
+<td><code>username</code>, <code>password</code>, <code>folder</code>
+(in the site), <code>can_read</code>, <code>can_write</code></td>
+</tr>
+<tr class="even">
+<td><code>ftp_update</code></td>
+<td><code>account</code>, <code>password</code>, <code>folder</code>,
+<code>can_read</code>, <code>can_write</code>, <code>enabled</code></td>
+</tr>
+<tr class="odd">
+<td><code>ftp_delete</code></td>
+<td><code>account</code></td>
+</tr>
+<tr class="even">
+<td><code>ssl_install_letsencrypt</code></td>
+<td><code>email</code> (optional)</td>
+</tr>
+<tr class="odd">
+<td><code>ssl_install_pfx</code></td>
+<td><code>pfx_base64</code> <em>or</em> <code>pfx_file</code>,
+<code>password</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Paths</strong> are relative to the site folder:
+<code>/</code> is the site folder, and <code>wwwroot/</code> (see
+<code>site_info.web_root</code>) is the public web root. <code>..</code>
+is rejected.</p>
+<p><strong>Database credentials:</strong> FuseCP never stores database
+passwords in readable form, and queries never run with the server's
+admin login. The AI must use a database user's own username and
+password, so the database server enforces that user's rights. If the AI
+has <strong>Manage databases</strong>, it can create a user or reset a
+password itself.</p>
+<hr />
+<h2 id="6-things-you-can-ask">6. Things you can ask</h2>
+<ul>
+<li><em>"Show me what's on this site and which .NET version it
+runs."</em></li>
+<li><em>"Download <code>wwwroot/web.config</code> and explain why the
+site returns 500."</em></li>
+<li><em>"Here is my published ASP.NET Core 8 app (zip). Upload it to
+wwwroot, unzip it, configure the site for .NET Core with
+<code>MyShop.dll</code>, and recycle the app pool."</em></li>
+<li><em>"Create a MySQL 8 database <code>shop</code> and a user
+<code>shop_app</code>, then put the connection string into
+<code>wwwroot/appsettings.Production.json</code>."</em></li>
+<li><em>"Back up the <code>shop</code> database, then add an index on
+<code>Orders(CustomerId)</code>."</em></li>
+<li><em>"The SSL certificate expired. Check it and install a new Let's
+Encrypt certificate."</em></li>
+<li><em>"Create an FTP account <code>designer</code> that can only write
+to <code>wwwroot/images</code>."</em></li>
+<li><em>"Switch PHP to 8.3 and turn on dynamic compression."</em></li>
+</ul>
+<h3 id="typical-workflow-deploy-an-aspnet-core-app">Typical workflow:
+deploy an ASP.NET Core app</h3>
+<ol type="1">
+<li><code>dotnet publish -c Release -o out</code> on your machine, then
+zip <code>out</code>.</li>
+<li>AI: <code>files_write</code> the zip to
+<code>wwwroot/deploy.zip</code>, sending it in chunks with
+<code>append=true</code> if it is larger than 16 MB.</li>
+<li>AI: <code>files_unzip</code> → <code>files_delete</code> the
+zip.</li>
+<li>AI: <code>site_configure_dotnet_core</code> with
+<code>main_dll: "MyApp.dll"</code>. This writes <code>web.config</code>
+for the ASP.NET Core Module, keeps a backup of the old one and recycles
+the pool.</li>
+<li>If you get HTTP 500.30 or 500.31: run it again with
+<code>stdout_log: true</code>, reload the site, and have the AI read
+<code>wwwroot/logs/stdout_*.log</code>.</li>
+</ol>
+<blockquote>
+<p>The matching <strong>.NET Hosting Bundle</strong> (for example .NET 8
+or .NET 10) must be installed on the web server by the hosting
+administrator. The AI cannot install server software.</p>
+</blockquote>
+<hr />
+<h2 id="7-security-checklist">7. Security checklist</h2>
+<ul>
+<li>Grant only the permissions you need. <strong>Read files</strong>
+plus <strong>Query databases</strong> is a safe read-only setup.</li>
+<li>Treat the token like a password. If it leaks, click
+<strong>Regenerate token</strong>.</li>
+<li>Prefer the header form. Use the URL form only for web apps, and
+never share that URL.</li>
+<li>Revoke access when you are done with a project.</li>
+<li>Every change runs through the normal FuseCP controllers and is
+written to the <strong>Audit Log</strong> under the hosting space owner
+(task names such as <code>WEB_SITE / UPDATE</code>,
+<code>SQL_DATABASE / ADD</code>,
+<code>WEB_SITE / MCP_ENABLE</code>).</li>
+<li>The AI cannot leave the site folder for files, cannot exceed plan
+quotas, cannot access other customers' spaces, and cannot run SQL as the
+server administrator.</li>
+<li>Destructive tools (<code>files_delete</code>,
+<code>db_delete</code>, <code>db_restore</code>,
+<code>db_execute</code>, <code>ftp_delete</code>,
+<code>ssl_delete</code>) are marked as such to the AI client, so most
+clients ask you before running them.</li>
+</ul>
+<hr />
+<h2 id="8-notes-for-hosting-administrators">8. Notes for hosting
+administrators</h2>
+<ul>
+<li><p>The endpoint is built into the Enterprise Server (.NET 10). When
+the Enterprise Server is embedded in the portal
+(<code>assembly://FuseCP.EnterpriseServer</code>), it is served at
+<code>https://&lt;portal&gt;/mcp</code>. With a separate Enterprise
+Server it is served at
+<code>&lt;EnterpriseServer URL&gt;/mcp</code>.</p></li>
+<li><p>If the portal runs behind a reverse proxy, or the Enterprise
+Server is not reachable from the internet, set the public URL in
+<code>App_Data/SiteSettings.config</code>. Requests to that URL must
+reach an Enterprise Server's <code>/mcp</code>:</p>
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode xml"><code class="sourceCode xml"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">McpEndpointUrl</span>&gt;https://panel.example.com/mcp&lt;/<span class="kw">McpEndpointUrl</span>&gt;</span></code></pre></div></li>
+<li><p>Requests are limited to 24 MB. If IIS sits in front, make sure
+<code>maxAllowedContentLength</code> allows at least that.</p></li>
+<li><p>Token data is stored in the <code>SystemSettings</code> table
+(<code>SettingsName = 'McpAccess.&lt;siteId&gt;'</code>) as a hash.
+Deleting those rows revokes access.</p></li>
+<li><p>Let's Encrypt and PHP versions depend on the web server service
+settings (SSL e-mail, installed PHP versions), the same as in the
+control panel.</p></li>
+</ul>
+<hr />
+<h2 id="9-troubleshooting">9. Troubleshooting</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Symptom</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>401 Invalid or revoked access token</code></td>
+<td>Token mistyped, regenerated or revoked. Copy a fresh token from the
+AI / MCP tab.</td>
+</tr>
+<tr class="even">
+<td>The AI says a tool "does not have the … scope"</td>
+<td>Tick that permission and click <strong>Save permissions</strong>.
+Reconnect or refresh tools in the client.</td>
+</tr>
+<tr class="odd">
+<td>Tools don't appear in the client</td>
+<td>Check the URL ends in <code>/mcp</code>, the client supports
+Streamable HTTP (or use <code>mcp-remote</code>), and HTTPS is
+valid.</td>
+</tr>
+<tr class="even">
+<td><code>db_query</code>: <em>Login failed</em></td>
+<td>Wrong DB user or password, or the user has no access to that
+database. Use <code>db_user_update</code> to reset it.</td>
+</tr>
+<tr class="odd">
+<td><code>db_create</code>: FuseCP error -…</td>
+<td>Plan quota for databases reached, or the engine is not in the plan.
+Check <code>site_info.database_engines</code>.</td>
+</tr>
+<tr class="even">
+<td>Let's Encrypt fails</td>
+<td>The domains must resolve to this server's IP and port 80 must be
+reachable. Check DNS first.</td>
+</tr>
+<tr class="odd">
+<td>ASP.NET Core site shows 500.19</td>
+<td>The ASP.NET Core Module or Hosting Bundle is missing on the server.
+Contact the host.</td>
+</tr>
+<tr class="even">
+<td>ASP.NET Core site shows 500.30 / 500.31</td>
+<td>The app failed to start or the runtime version is missing. Enable
+<code>stdout_log</code> and read <code>wwwroot/logs</code>.</td>
+</tr>
+<tr class="odd">
+<td>Large upload fails</td>
+<td>Send the file in pieces of 16 MB or less: first call normal, later
+calls with <code>append: true</code>.</td>
+</tr>
+</tbody>
+</table>
+</main></body>
+</html>

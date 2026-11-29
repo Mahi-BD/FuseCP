@@ -55,6 +55,7 @@ namespace FuseCP.Portal
 			new Tab { Id = "coldfusion", ResourceKey = "Tab.ColdFusion", Quota = Quotas.WEB_COLDFUSION, ViewId = "tabCF" },
 			new Tab { Id = "webman", ResourceKey = "Tab.WebManagement", Quota = Quotas.WEB_REMOTEMANAGEMENT, ViewId = "tabWebManagement" },
 			new Tab { Id = "SSL", ResourceKey = "Tab.SSL", Quota = Quotas.WEB_SSL, ViewId = "SSL" },
+			new Tab { Id = "mcp", ResourceKey = "Tab.Mcp", ViewId = "tabMcp" },
 		};
 		protected string SharedIdAddres { get; set; }
 		private int PackageId
@@ -296,6 +297,7 @@ namespace FuseCP.Portal
 			webSitesMimeTypesControl.BindWebItem(site);
 			webSitesCustomHeadersControl.BindWebItem(site);
 			webSitesCustomErrorsControl.BindWebItem(site);
+			webSitesMcpControl.BindWebItem(site.Name);
 
 			// If SNI is enabled on the server, we do allow for SSL even if site not has dedicated Ip
 			if (site.IsDedicatedIP || site.SniEnabled)

@@ -1263,6 +1263,16 @@ namespace FuseCP.Portal {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::FuseCP.Portal.WebsitesSSL WebsitesSSLControl;
+
+        /// <summary>
+        /// tabMcp control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.View tabMcp;
+
+        /// <summary>
+        /// webSitesMcpControl control.
+        /// </summary>
+        protected global::FuseCP.Portal.WebSitesMcpControl webSitesMcpControl;
         
         /// <summary>
         /// btnDelete control.
