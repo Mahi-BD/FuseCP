@@ -180,7 +180,8 @@ namespace FuseCP.Providers.Mail
 HttpClient client = CreateHttpClient();
 			var loginData = new { 
 				username = AdminUsername, 
-				password = AdminPassword
+				password = AdminPassword,
+				clientId = "fusecp-" + Guid.NewGuid().ToString("N").Substring(0, 16)
 			};
 			var loginDatajson = JsonConvert.SerializeObject(loginData);
 			using var authinput_post = new StringContent(loginDatajson, Encoding.UTF8, "application/json");
