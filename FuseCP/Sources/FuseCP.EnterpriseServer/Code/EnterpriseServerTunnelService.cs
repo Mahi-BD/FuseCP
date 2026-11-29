@@ -38,7 +38,12 @@ namespace FuseCP.EnterpriseServer
         static string cryptoKey = null;
         public override string CryptoKey => cryptoKey ?? (cryptoKey = Cryptor.SHA256($"{CryptoUtils.CryptoKey}{DateTime.Now.Ticks}"));
 
-        public override void Authenticate(string user, string password) => UsernamePasswordValidator.Validate(user, password);
+        public override void Authenticate(string user, string password)
+        {
+            // Validate returns false instead of throwing: a failed check must stop the tunnel call
+            if (!UsernamePasswordValidator.Validate(user, password))
+                throw new UnauthorizedAccessException("Tunnel authentication failed.");
+        }
         
         public override async Task<TunnelSocket> GetPveVncWebSocketAsync(int serviceItemId, VncCredentials credentials)
         {

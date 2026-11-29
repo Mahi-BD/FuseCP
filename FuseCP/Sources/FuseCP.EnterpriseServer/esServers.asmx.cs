@@ -133,6 +133,11 @@ namespace FuseCP.EnterpriseServer
         [WebMethod]
         public List<string> AutoUpdateServer(List<List<int>> servers, string downloadLink, string fileName) {
             List<string> res = new List<string>();
+            // updating the Server agents is an administrator task; refuse before anything is downloaded
+            if (!ServerController.IsAdministratorCaller() ||
+                !Uri.TryCreate((downloadLink ?? "") + fileName, UriKind.Absolute, out var updateUri) ||
+                (updateUri.Scheme != Uri.UriSchemeHttps && updateUri.Scheme != Uri.UriSchemeHttp))
+                throw new UnauthorizedAccessException("Only an administrator can update servers.");
 #pragma warning disable SYSLIB0014
             using(System.Net.WebClient wc = new System.Net.WebClient()) { 
                 byte[] zipFile = wc.DownloadData(downloadLink + fileName);
@@ -259,7 +264,7 @@ namespace FuseCP.EnterpriseServer
         [WebMethod]
         public string[] GetServiceSettingsRDS(int serviceId)
         {
-            return ConvertDictionaryToArray(ServerController.GetServiceSettings(serviceId));
+            return ConvertDictionaryToArray(ServerController.GetServiceSettingsWithoutSecrets(serviceId));
         }
 
         [WebMethod]

@@ -251,20 +251,83 @@ namespace FuseCP.Portal
 				return;
 			}
 
-			var isValid = PortalUtils.ValidatePin(txtUsername.Text, txtPin.Text);
-
-			if (!isValid)
+			// the sign-in ticket waits on the server until the code is right; the page only holds a random reference
+			string pendingKey = tokenDiv.Attributes["value"];
+			PendingMfaLogin pending = PendingMfaLogin.Get(pendingKey);
+			if (pending == null)
 			{
+				// expired, already used or too many wrong codes: start again with the password
+				tokenDiv.Attributes["value"] = null;
+				tokenDiv.Visible = false;
+				userPwdDiv.Visible = true;
 				ShowErrorMessage("WrongPin");
 				return;
 			}
 
-			var encryptedTicket = tokenDiv.Attributes["value"];
-			PortalUtils.SetTicketAndCompleteLogin(encryptedTicket, txtUsername.Text.Trim(), chkRemember.Checked, ddlLanguage.SelectedValue, PortalUtils.CurrentTheme);
+			// the code is checked for the account that passed the password step, not for a posted name
+			var isValid = PortalUtils.ValidatePin(pending.Username, txtPin.Text);
+
+			if (!isValid)
+			{
+				pending.RegisterFailure(pendingKey);
+				ShowErrorMessage("WrongPin");
+				return;
+			}
+
+			PendingMfaLogin.Remove(pendingKey);
+			PortalUtils.SetTicketAndCompleteLogin(pending.EncryptedTicket, pending.Username, chkRemember.Checked, ddlLanguage.SelectedValue, PortalUtils.CurrentTheme);
 			tokenDiv.Attributes["value"] = null;
 			CompleteLogin(0);
 		}
 
+
+		/// <summary>
+		/// Sign-ins that passed the password step and wait for the verification code. Kept in server memory so
+		/// the finished authentication ticket never reaches the browser before the code is verified.
+		/// </summary>
+		sealed class PendingMfaLogin
+		{
+			const int MaxFailures = 5;
+			static readonly TimeSpan Lifetime = TimeSpan.FromMinutes(10);
+			static readonly System.Collections.Concurrent.ConcurrentDictionary<string, PendingMfaLogin> pending =
+				new System.Collections.Concurrent.ConcurrentDictionary<string, PendingMfaLogin>();
+
+			public string EncryptedTicket;
+			public string Username;
+			DateTime expires;
+			int failures;
+
+			public static string Add(string encryptedTicket, string username)
+			{
+				DateTime now = DateTime.UtcNow;
+				foreach (var item in pending)
+					if (item.Value.expires < now) pending.TryRemove(item.Key, out _);
+
+				byte[] random = new byte[32];
+				System.Security.Cryptography.RandomNumberGenerator.Fill(random);
+				string key = Convert.ToBase64String(random).Replace('+', '-').Replace('/', '_').TrimEnd('=');
+				pending[key] = new PendingMfaLogin { EncryptedTicket = encryptedTicket, Username = username, expires = now + Lifetime };
+				return key;
+			}
+
+			public static PendingMfaLogin Get(string key)
+			{
+				if (string.IsNullOrEmpty(key) || !pending.TryGetValue(key, out var item)) return null;
+				if (item.expires < DateTime.UtcNow) { pending.TryRemove(key, out _); return null; }
+				return item;
+			}
+
+			public static void Remove(string key)
+			{
+				if (!string.IsNullOrEmpty(key)) pending.TryRemove(key, out _);
+			}
+
+			/// <summary>After a few wrong codes the pending sign-in is dropped and the password is needed again.</summary>
+			public void RegisterFailure(string key)
+			{
+				if (System.Threading.Interlocked.Increment(ref failures) >= MaxFailures) Remove(key);
+			}
+		}
 
 		private void LoginUser(string username, string password, bool rememberLogin,
 			 string preferredLocale, string theme)
@@ -286,7 +349,7 @@ namespace FuseCP.Portal
 				btnResendPin.Visible = mfaMode != 2;
 				userPwdDiv.Visible = false;
 				tokenDiv.Visible = true;
-				tokenDiv.Attributes["value"] = encryptedTicket;
+				tokenDiv.Attributes["value"] = PendingMfaLogin.Add(encryptedTicket, username.Trim());
 				txtPin.Focus();
 				return;
 			}
@@ -526,7 +589,10 @@ namespace FuseCP.Portal
 
 		protected void btnResendPin_Click(object sender, EventArgs e)
 		{
-			int sendPinResult = PortalUtils.SendPin(txtUsername.Text.Trim());
+			// only for a sign-in that already passed the password step
+			PendingMfaLogin pendingLogin = PendingMfaLogin.Get(tokenDiv.Attributes["value"]);
+			if (pendingLogin == null) { ShowErrorMessage("PinSendError"); return; }
+			int sendPinResult = PortalUtils.SendPin(pendingLogin.Username);
 
 			if (sendPinResult == 0)
 				ShowSuccessMessage("PinSend");

@@ -118,8 +118,15 @@ public class FilesController: ControllerBase
     public string CorrectRelativePath(string relativePath)
     {
         // clean path
-        string correctedPath = Regex.Replace(relativePath.Replace("/", "\\"),
-                @"\.\\|\.\.|\\\\|\?|\:|\""|\<|\>|\||%|\$\\", "");
+        string correctedPath = (relativePath ?? "").Replace("/", "\\");
+        // strip forbidden tokens until nothing changes: a single pass could re-create ".."
+        // (".?.?" -> "..") and let the path leave the home folder
+        string previous;
+        do
+        {
+            previous = correctedPath;
+            correctedPath = Regex.Replace(correctedPath, @"\.\\|\.\.|\\\\|\?|\:|\""|\<|\>|\||%|\$\\", "");
+        } while (correctedPath != previous);
         if (correctedPath.StartsWith("\\"))
             correctedPath = correctedPath.Substring(1);
         return correctedPath;

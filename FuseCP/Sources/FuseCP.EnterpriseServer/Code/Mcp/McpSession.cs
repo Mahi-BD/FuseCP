@@ -247,14 +247,16 @@ namespace FuseCP.EnterpriseServer.Mcp
 		string ToPackagePath(string path)
 		{
 			path = (path ?? "").Trim().Replace('/', sep).Replace('\\', sep);
-			if (path.IndexOf(':') >= 0 || path.IndexOf('\0') >= 0 || path.StartsWith(new string(sep, 2)))
-				throw Fail("Invalid path. Use a path relative to the site folder, e.g. wwwroot/index.html");
+			// characters the file layer silently strips are refused here, so the path that is checked
+			// is exactly the path that is used
+			if (path.IndexOfAny(new[] { ':', '\0', '?', '%', '*', '"', '<', '>', '|', '$' }) >= 0 || path.Any(char.IsControl) || path.StartsWith(new string(sep, 2)))
+				throw Fail("Invalid path. Use a path relative to the site folder, e.g. wwwroot/index.html (no : ? % * \" < > | $ characters).");
 
 			var parts = new List<string>();
 			foreach (var part in path.Split(new[] { sep }, StringSplitOptions.RemoveEmptyEntries))
 			{
 				if (part == ".") continue;
-				if (part == ".." || part.Trim().Length == 0 || part.EndsWith(".") && part.Trim('.').Length == 0)
+				if (part.Contains("..") && part.Trim('.').Length == 0 || part.Trim().Length == 0 || part.Trim('.', ' ').Length == 0)
 					throw Fail("'..' is not allowed in paths.");
 				parts.Add(part);
 			}
@@ -266,6 +268,15 @@ namespace FuseCP.EnterpriseServer.Mcp
 			if (joined.StartsWith(rootNoSep + sep, StringComparison.OrdinalIgnoreCase)) return sep + joined;
 
 			return parts.Count == 0 ? siteRoot : siteRoot + sep + joined;
+		}
+
+		/// <summary>True when a package path is the site folder or lies below it (prefix plus separator).</summary>
+		bool InSite(string packagePath)
+		{
+			if (string.IsNullOrEmpty(packagePath)) return false;
+			string p = packagePath.Replace('/', sep).Replace('\\', sep).TrimEnd(sep);
+			string root = siteRoot.TrimEnd(sep);
+			return p.Equals(root, StringComparison.OrdinalIgnoreCase) || p.StartsWith(root + sep, StringComparison.OrdinalIgnoreCase);
 		}
 
 		string ToSitePath(string packagePath)

@@ -31,6 +31,8 @@ using FuseCP.Providers.OS;
 using FuseCP.Web.Services;
 using Swashbuckle.AspNetCore.Swagger;
 using System;
+using System.Threading.Tasks;
+using Microsoft.AspNetCore.Http;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Diagnostics.Eventing.Reader;
@@ -281,6 +283,8 @@ namespace FuseCP.Web.Services
 				app.UseDeveloperExceptionPage();
 			}
 
+			app.Use(StaticAssetCaching);
+
 			app.UseDefaultFiles()
 				.UseStaticFiles()
 				.UseRouting();
@@ -402,6 +406,43 @@ namespace FuseCP.Web.Services
 				behavior.HelpEnabled = true;
 			});
 			return builder;
+		}
+
+		static readonly HashSet<string> CacheableExtensions = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+		{
+			".css", ".js", ".map", ".png", ".jpg", ".jpeg", ".gif", ".svg", ".ico", ".webp",
+			".woff", ".woff2", ".ttf", ".eot", ".otf"
+		};
+
+		/// <summary>
+		/// Lets browsers keep static assets instead of re-requesting every one of them on every page.
+		/// Versioned URLs (file.css?v=..., ScriptResource.axd?d=...) change whenever the content changes, so
+		/// they are cached for a year; unversioned assets for ten minutes, then revalidated. Pages, handlers
+		/// and services are never touched.
+		/// </summary>
+		static Task StaticAssetCaching(HttpContext context, Func<Task> next)
+		{
+			if (HttpMethods.IsGet(context.Request.Method) || HttpMethods.IsHead(context.Request.Method))
+			{
+				string path = context.Request.Path.Value ?? "";
+				bool resourceHandler = path.EndsWith("/ScriptResource.axd", StringComparison.OrdinalIgnoreCase) ||
+					path.EndsWith("/WebResource.axd", StringComparison.OrdinalIgnoreCase);
+				if (resourceHandler || CacheableExtensions.Contains(Path.GetExtension(path)))
+				{
+					bool versioned = context.Request.QueryString.HasValue && context.Request.QueryString.Value.Length > 1;
+					context.Response.OnStarting(() =>
+					{
+						var headers = context.Response.Headers;
+						string current = headers["Cache-Control"].ToString();
+						bool ok = context.Response.StatusCode == StatusCodes.Status200OK || context.Response.StatusCode == StatusCodes.Status304NotModified;
+						// only replace an absent or bare "public" value; never a private / no-store decision
+						if (ok && !headers.ContainsKey("Set-Cookie") && (current.Length == 0 || current.Equals("public", StringComparison.OrdinalIgnoreCase)))
+							headers["Cache-Control"] = versioned ? "public, max-age=31536000, immutable" : "public, max-age=600";
+						return Task.CompletedTask;
+					});
+				}
+			}
+			return next();
 		}
 
 		public static void ConfigureWCF(IApplicationBuilder app)

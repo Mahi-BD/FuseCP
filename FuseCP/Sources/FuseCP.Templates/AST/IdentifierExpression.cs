@@ -153,6 +153,7 @@ if (lookupContext.Variables.TryGetValue(variable.Name, out var _ckv))
 
             // get property
             string propName = property.Name;
+            EnsureAllowedMember(val, propName);
             PropertyInfo prop = val.GetType().GetProperty(propName,
                 BindingFlags.IgnoreCase | BindingFlags.Instance | BindingFlags.Public);
 
@@ -188,6 +189,31 @@ if (lookupContext.Variables.TryGetValue(variable.Name, out var _ckv))
             return val;
         }
 
+        /// <summary>
+        /// Templates may read data and call ordinary helpers (string, date, collection members). They must not
+        /// reach reflection, the file system, processes or threads, whoever wrote the template.
+        /// </summary>
+        private void EnsureAllowedMember(object target, string memberName)
+        {
+            bool blocked = String.Equals(memberName, "GetType", StringComparison.OrdinalIgnoreCase)
+                || target is Type || target is MemberInfo || target is Assembly || target is Module
+                || target is Delegate || target is AppDomain || target is System.Threading.Thread
+                || target is System.IO.Stream || target is System.IO.FileSystemInfo;
+            if (!blocked)
+            {
+                string ns = target.GetType().Namespace ?? "";
+                blocked = ns.StartsWith("System.Reflection", StringComparison.Ordinal)
+                    || ns.StartsWith("System.IO", StringComparison.Ordinal)
+                    || ns.StartsWith("System.Diagnostics", StringComparison.Ordinal)
+                    || ns.StartsWith("System.Runtime", StringComparison.Ordinal)
+                    || ns.StartsWith("System.Threading", StringComparison.Ordinal)
+                    || ns.StartsWith("System.Net", StringComparison.Ordinal)
+                    || ns.StartsWith("Microsoft.Win32", StringComparison.Ordinal);
+            }
+            if (blocked)
+                throw new ParserException("Member is not available in templates: " + memberName, Line, Column);
+        }
+
         private object EvalMethod(object target, IdentifierPart method, TemplateContext context)
         {
             object val = target;
@@ -211,6 +237,7 @@ if (lookupContext.Variables.TryGetValue(variable.Name, out var _ckv))
 
             // find method
             string methodName = method.Name;
+            EnsureAllowedMember(val, methodName);
             MethodInfo methodInfo = val.GetType().GetMethod(methodName,
                 BindingFlags.IgnoreCase | BindingFlags.Instance | BindingFlags.Public,
                 null, prmTypes, null);

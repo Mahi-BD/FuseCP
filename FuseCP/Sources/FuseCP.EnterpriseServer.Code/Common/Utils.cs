@@ -151,7 +151,7 @@ namespace FuseCP.EnterpriseServer
             Random rnd = new Random(seed);
 
             for (int i = 0; i < length; i++)
-                sb.Append(ptrn[rnd.Next(ptrn.Length - 1)]);
+                sb.Append(ptrn[System.Security.Cryptography.RandomNumberGenerator.GetInt32(ptrn.Length - 1)]);
 
             return sb.ToString();
         }

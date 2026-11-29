@@ -124,7 +124,8 @@ namespace FuseCP.EnterpriseServer
 
         public bool CheckAccount(ResultObject res, DemandAccount demand)
         {
-            int accountCheck = CheckAccount(DemandAccount.NotDemo | DemandAccount.IsActive);
+            // enforce what the caller asked for (IsAdmin was silently dropped before)
+            int accountCheck = CheckAccount(demand | DemandAccount.NotDemo | DemandAccount.IsActive);
             if (accountCheck < 0)
             {
                 res.ErrorCodes.Add(BusinessErrorCodes.ToText(accountCheck));

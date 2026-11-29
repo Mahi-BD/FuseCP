@@ -1453,8 +1453,8 @@ namespace FuseCP.EnterpriseServer
 					 new SqlParameter("@StartRow", startRow),
 					 new SqlParameter("@MaximumRows", maximumRows),
 					 new SqlParameter("@Recursive", recursive),
-					 new SqlParameter("@ColType", colType),
-					 new SqlParameter("@FullType", fullType),
+					 new SqlParameter("@ColType", VerifyQuotedNameList(colType)),
+					 new SqlParameter("@FullType", VerifyColumnName(fullType)),
 					 new SqlParameter("@OnlyFind", onlyFind));
 			}
 		}
@@ -2018,7 +2018,7 @@ namespace FuseCP.EnterpriseServer
 					 new SqlParameter("@VPSType", VPSType),
 					 new SqlParameter("@RoleID", RoleID),
 					 new SqlParameter("@UserID", UserID),
-					 new SqlParameter("@FilterColumns", FilterColumns));
+					 new SqlParameter("@FilterColumns", VerifyQuotedNameList(FilterColumns)));
 			}
 		}
 
@@ -13655,6 +13655,25 @@ namespace FuseCP.EnterpriseServer
 			if (str == null)
 				str = "";
 			return Regex.Replace(str, @"[^\w\. ]", "");
+		}
+
+		/// <summary>
+		/// The search procedures splice this value into dynamic SQL as an IN (...) list, so it is rebuilt here
+		/// from its items: 'Name1', 'Name2' with every name reduced to word characters, dots and spaces.
+		/// </summary>
+		private string VerifyQuotedNameList(string str)
+		{
+			if (String.IsNullOrWhiteSpace(str)) return "";
+			var items = new List<string>();
+			foreach (string part in str.Split(','))
+			{
+				string item = part.Trim();
+				bool quoted = item.StartsWith("'");
+				string name = VerifyColumnName(item.Trim('\'')).Trim();
+				// an unquoted item stays a bare name (no spaces), exactly as the caller sent it
+				items.Add(quoted ? "'" + name + "'" : name.Replace(" ", ""));
+			}
+			return String.Join(", ", items);
 		}
 
 		private string VerifyColumnValue(string str)

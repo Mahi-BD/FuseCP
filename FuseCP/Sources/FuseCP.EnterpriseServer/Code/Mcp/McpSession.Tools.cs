@@ -351,7 +351,8 @@ namespace FuseCP.EnterpriseServer.Mcp
 			if (string.IsNullOrEmpty(mainDll) && string.IsNullOrEmpty(processPath))
 				throw Fail("Pass main_dll (framework-dependent app) or process_path (self-contained app).");
 			foreach (var v in new[] { mainDll, processPath })
-				if (!string.IsNullOrEmpty(v) && (v.Contains("..") || v.Contains(':') || v.Contains('"') || v.Contains('<')))
+				if (!string.IsNullOrEmpty(v) && (v.Contains("..") || v.Contains(':') || v.Contains('"') || v.Contains('<') ||
+					v.StartsWith("\\") || v.StartsWith("/") || v.StartsWith(".\\\\") || v.Contains("\\\\")))
 					throw Fail("main_dll / process_path must be a plain file name inside the web root.");
 
 			string hostingModel = Str(a, "hosting_model") ?? "inprocess";
@@ -821,9 +822,10 @@ namespace FuseCP.EnterpriseServer.Mcp
 			string pw = Str(a, "password");
 			acc.Password = string.IsNullOrEmpty(pw) ? "" : pw;
 			string folder = Str(a, "folder");
-			if (folder != null) acc.Folder = ToPackagePath(folder);
-			else if (!string.IsNullOrEmpty(acc.Folder) && !acc.Folder.StartsWith(siteRoot, StringComparison.OrdinalIgnoreCase))
+			// an account that belongs to another site of the hosting space is never touched, even to move it here
+			if (!InSite(acc.Folder))
 				throw Fail("This FTP account's folder is outside this web site; it can only be managed from the control panel.");
+			if (folder != null) acc.Folder = ToPackagePath(folder);
 			acc.CanRead = Bool(a, "can_read") ?? acc.CanRead;
 			acc.CanWrite = Bool(a, "can_write") ?? acc.CanWrite;
 			acc.Enabled = Bool(a, "enabled") ?? acc.Enabled;
@@ -835,7 +837,7 @@ namespace FuseCP.EnterpriseServer.Mcp
 		{
 			RequireFtp();
 			var acc = FtpServerController.GetFtpAccount(FindFtp(Str(a, "account", true)).Id);
-			if (!string.IsNullOrEmpty(acc.Folder) && !acc.Folder.StartsWith(siteRoot, StringComparison.OrdinalIgnoreCase))
+			if (!InSite(acc.Folder))
 				throw Fail("This FTP account's folder is outside this web site; it can only be deleted from the control panel.");
 			Check(FtpServerController.DeleteFtpAccount(acc.Id), "Delete FTP account");
 			return new { deleted = acc.Name };

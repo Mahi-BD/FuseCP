@@ -285,8 +285,15 @@ namespace FuseCP.EnterpriseServer
 					!DateTime.TryParse(last, CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind, out var lastUsed) ||
 					DateTime.UtcNow - lastUsed > TimeSpan.FromMinutes(1))
 				{
-					values[PropLastUsed] = DateTime.UtcNow.ToString("o", CultureInfo.InvariantCulture);
-					Save(id, values);
+					// re-read right before writing: if access was revoked, rotated or re-scoped meanwhile,
+					// writing the copy loaded above would silently undo that change
+					var fresh = Load(id);
+					bool stillValid = fresh.TryGetValue(PropEnabled, out var fe) && fe == "True" &&
+						fresh.TryGetValue(PropHash, out var fh) && fh == storedHash;
+					if (!stillValid) { siteItemId = 0; scopes = new string[0]; return false; } // revoked or rotated just now
+					scopes = ParseScopes(fresh.TryGetValue(PropScopes, out var fs) ? fs : "");
+					fresh[PropLastUsed] = DateTime.UtcNow.ToString("o", CultureInfo.InvariantCulture);
+					Save(id, fresh);
 				}
 			}
 			catch { /* last-used is informational only */ }

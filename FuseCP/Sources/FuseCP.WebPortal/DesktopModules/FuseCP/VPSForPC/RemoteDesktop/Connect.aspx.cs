@@ -29,11 +29,12 @@ namespace FuseCP.Portal.VPSForPC.RemoteDesktop
 
         protected void Page_Load(object sender, EventArgs e)
         {
-            resolution.Text = Request["Resolution"];
+            // only digits, letters, "x" and commas make sense here; anything else would break out of the attribute
+            resolution.Text = System.Text.RegularExpressions.Regex.Replace(Request["Resolution"] ?? "", @"[^0-9A-Za-z,]", "");
 
             // load server info
             VMInfo vm = ES.Services.VPSPC.GetCachedVirtualMachine(PanelRequest.ItemID);
-            litServerName.Text = vm.Name + " - ";
+            litServerName.Text = Server.HtmlEncode(vm.Name) + " - ";
             username.Text = "Administrator";
             // TODO: Review VMInfo class fields and underlying data for correctness
             password.Text = vm.AdminPassword;

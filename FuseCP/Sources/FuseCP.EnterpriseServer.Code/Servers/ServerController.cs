@@ -1053,6 +1053,32 @@ namespace FuseCP.EnterpriseServer
 			return GetServiceSettings(serviceId, !isDemoAccount);
 		}
 
+		public bool IsAdministratorCaller()
+		{
+			return SecurityContext.CheckAccount(DemandAccount.IsAdmin | DemandAccount.IsActive) >= 0;
+		}
+
+		/// <summary>
+		/// Service settings for hosting users' pages. Administrators get everything; everybody else gets the
+		/// settings without credentials (passwords, keys, secrets, tokens).
+		/// </summary>
+		public StringDictionary GetServiceSettingsWithoutSecrets(int serviceId)
+		{
+			StringDictionary settings = GetServiceSettings(serviceId);
+			if (settings == null || IsAdministratorCaller()) return settings;
+
+			var secretKeys = new List<string>();
+			foreach (string key in settings.Keys)
+			{
+				string k = key.ToLowerInvariant();
+				if (k.Contains("password") || k.Contains("secret") || k.Contains("apikey") || k.Contains("api_key") ||
+					k.Contains("token") || k.Contains("privatekey") || k.EndsWith("key"))
+					secretKeys.Add(key);
+			}
+			foreach (string key in secretKeys) settings.Remove(key);
+			return settings;
+		}
+
 		public StringDictionary GetServiceSettingsAdmin(int serviceId)
 		{
 			// check account

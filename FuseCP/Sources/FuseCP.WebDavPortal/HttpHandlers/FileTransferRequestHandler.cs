@@ -29,6 +29,12 @@ namespace FuseCP.WebDavPortal.HttpHandlers
     {
         private readonly RequestDelegate _next;
 
+        static readonly System.Collections.Generic.HashSet<string> StaticExtensions = new System.Collections.Generic.HashSet<string>(StringComparer.OrdinalIgnoreCase)
+        {
+            ".css", ".js", ".map", ".png", ".jpg", ".jpeg", ".gif", ".svg", ".ico", ".webp",
+            ".woff", ".woff2", ".ttf", ".eot", ".otf", ".htm", ".html", ".txt"
+        };
+
         public FileTransferRequestHandler(RequestDelegate next)
         {
             _next = next;
@@ -41,9 +47,16 @@ namespace FuseCP.WebDavPortal.HttpHandlers
             if (!string.IsNullOrWhiteSpace(requestPath))
             {
                 var relativePath = requestPath.TrimStart('/').Replace('/', Path.DirectorySeparatorChar);
-                var absolutePath = Path.Combine(AppContext.BaseDirectory, relativePath);
+                var root = Path.GetFullPath(AppContext.BaseDirectory).TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
+                string absolutePath = null;
+                try { absolutePath = Path.GetFullPath(Path.Combine(root, relativePath)); } catch { }
 
-                if (File.Exists(absolutePath))
+                // this middleware runs before authentication, so it only ever serves static assets:
+                // never assemblies, configuration, keys or anything outside the application folder
+                if (absolutePath != null &&
+                    absolutePath.StartsWith(root, StringComparison.OrdinalIgnoreCase) &&
+                    StaticExtensions.Contains(Path.GetExtension(absolutePath)) &&
+                    File.Exists(absolutePath))
                 {
                     await context.Response.SendFileAsync(absolutePath);
                     return;

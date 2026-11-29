@@ -56,23 +56,58 @@ namespace FuseCP.Portal
             return false;
         }
 
+        /// <summary>http(s) only, and never a loopback, private, link-local or otherwise internal address.</summary>
+        static bool IsPublicHttpUrl(string url)
+        {
+            if (!Uri.TryCreate(url, UriKind.Absolute, out Uri uri)) return false;
+            if (uri.Scheme != Uri.UriSchemeHttp && uri.Scheme != Uri.UriSchemeHttps) return false;
+            try
+            {
+                IPAddress[] addresses = IPAddress.TryParse(uri.Host.Trim('[', ']'), out IPAddress literal)
+                    ? new[] { literal } : Dns.GetHostAddresses(uri.DnsSafeHost);
+                if (addresses.Length == 0) return false;
+                foreach (IPAddress a in addresses)
+                {
+                    IPAddress ip = a.IsIPv4MappedToIPv6 ? a.MapToIPv4() : a;
+                    if (IPAddress.IsLoopback(ip)) return false;
+                    byte[] b = ip.GetAddressBytes();
+                    if (b.Length == 4)
+                    {
+                        if (b[0] == 0 || b[0] == 10 || b[0] == 127 || (b[0] == 172 && b[1] >= 16 && b[1] <= 31) ||
+                            (b[0] == 192 && b[1] == 168) || (b[0] == 169 && b[1] == 254) || (b[0] == 100 && b[1] >= 64 && b[1] <= 127) || b[0] >= 224)
+                            return false;
+                    }
+                    else if (ip.IsIPv6LinkLocal || ip.IsIPv6SiteLocal || ip.IsIPv6Multicast || (b[0] & 0xFE) == 0xFC || ip.Equals(IPAddress.IPv6Any))
+                        return false;
+                }
+                return true;
+            }
+            catch { return false; }
+        }
+
         public void ProcessRequest(HttpContext context)
         {
             context.Response.Clear();
             context.Response.ContentType = "image/png";
 
             string imageUrl = context.Request.QueryString[URL];
+            // this proxy exists for gallery icons shown to signed-in users: no anonymous use
+            if (context.User == null || context.User.Identity == null || !context.User.Identity.IsAuthenticated)
+                imageUrl = null;
             if (!string.IsNullOrEmpty(imageUrl))
             {
 				// Create decoded version of the image url
 				imageUrl = context.Server.UrlDecode(imageUrl);
+				if (!IsPublicHttpUrl(imageUrl)) imageUrl = "about:blank";
 				//
 				Image img = null;
 
 				try
 				{
 #if NET5_0_OR_GREATER
-                    using (var client = new HttpClient())
+                    // no redirects (a public URL could bounce to an internal one), short timeout, 5 MB cap
+                    using (var handler = new HttpClientHandler { AllowAutoRedirect = false })
+                    using (var client = new HttpClient(handler) { Timeout = TimeSpan.FromSeconds(10), MaxResponseContentBufferSize = 5 * 1024 * 1024 })
                     {
                         var imageBytes = client.GetByteArrayAsync(imageUrl).GetAwaiter().GetResult();
                         using (var imageStream = new MemoryStream(imageBytes))

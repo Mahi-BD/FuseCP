@@ -220,9 +220,22 @@ namespace FuseCP.EnterpriseServer
 
 		public bool ValidatePin(string username, string pin, TimeSpan timeTolerance)
 		{
+			// a 6-digit code must not be guessable at request speed: 10 wrong codes per account in 10 minutes, then wait
+			string limiterKey = "pin:" + (username ?? "").Trim();
+			TimeSpan limiterWindow = TimeSpan.FromMinutes(10);
+			if (Security.AttemptLimiter.IsLimited(limiterKey, 10, limiterWindow))
+				return false;
+
 			UserInfoInternal user = GetUserInternally(username);
+			if (user == null || string.IsNullOrEmpty(user.PinSecret) || string.IsNullOrWhiteSpace(pin))
+			{
+				Security.AttemptLimiter.Record(limiterKey, limiterWindow);
+				return false;
+			}
 			TwoFactorAuthenticator twoFactorAuthenticator = new TwoFactorAuthenticator();
-			var isValid = twoFactorAuthenticator.ValidateTwoFactorPIN(CryptoUtils.Decrypt(user.PinSecret), pin, timeTolerance);
+			var isValid = twoFactorAuthenticator.ValidateTwoFactorPIN(CryptoUtils.Decrypt(user.PinSecret), pin.Trim(), timeTolerance);
+			if (isValid) Security.AttemptLimiter.Reset(limiterKey);
+			else Security.AttemptLimiter.Record(limiterKey, limiterWindow);
 			return isValid;
 		}
 
@@ -242,10 +255,9 @@ namespace FuseCP.EnterpriseServer
 
 		private string GetRandomString(int length)
 		{
-			Random random = new Random(Guid.NewGuid().GetHashCode());
 			const string chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789abcdefghijklmnopqrstuvwxyz!�$%&/()=?";
 			return new string(Enumerable.Repeat(chars, length)
-				.Select(s => s[random.Next(s.Length)]).ToArray());
+				.Select(s => s[System.Security.Cryptography.RandomNumberGenerator.GetInt32(s.Length)]).ToArray());
 		}
 
 		public bool UpdateUserMfaSecret(string username, bool activate)
@@ -274,8 +286,18 @@ namespace FuseCP.EnterpriseServer
 		{
 			UserInfoInternal user = GetUserInternally(username);
 
-			if (user.MfaMode == 0)
+			if (user == null || user.MfaMode == 0)
 				return new string[0];
+
+			// the MFA secret may only be read by the account itself or by someone allowed to manage its MFA
+			int actorId = SecurityContext.User.UserId;
+			if (actorId != user.UserId)
+			{
+				var mfaSettings = SystemController.GetSystemSettingsInternal(SystemSettings.AUTHENTICATION_SETTINGS, false);
+				bool canPeerChangeMfa = mfaSettings != null && Utils.ParseBool(mfaSettings[SystemSettings.MFA_CAN_PEER_CHANGE_MFA], false);
+				if (!Database.CanUserChangeMfa(actorId, user.UserId, canPeerChangeMfa))
+					return new string[0];
+			}
 
 			var authSettings = SystemController.GetSystemSettingsInternal(SystemSettings.AUTHENTICATION_SETTINGS, false);
 			var mfaTokenAppDisplayName = authSettings == null ? "FuseCP" : authSettings[SystemSettings.MFA_TOKEN_APP_DISPLAY_NAME];
@@ -356,6 +378,13 @@ namespace FuseCP.EnterpriseServer
 				{
 					if (log) TaskManager.WriteWarning("Account not found");
 					AuditLog.AddAuditLogWarningRecord("USER", "GET_BY_USERNAME_PASSWORD", username, new string[] { "IP: " + ip, "Account not found" });
+					return null;
+				}
+
+				// a disabled or locked-out account is refused here too, exactly as at sign-in
+				if (user.LoginStatus == UserLoginStatus.Disabled || user.LoginStatus == UserLoginStatus.LockedOut)
+				{
+					if (log) TaskManager.WriteWarning("Account disabled or locked out");
 					return null;
 				}
 
@@ -443,6 +472,14 @@ namespace FuseCP.EnterpriseServer
 
 			try
 			{
+				// one reminder per account every 5 minutes: each reminder replaces the password, so an
+				// unlimited anonymous caller could keep an account's password permanently invalid
+				string reminderKey = "reminder:" + (username ?? "").Trim();
+				TimeSpan reminderWindow = TimeSpan.FromMinutes(5);
+				if (Security.AttemptLimiter.IsLimited(reminderKey, 1, reminderWindow))
+					return 0;
+				Security.AttemptLimiter.Record(reminderKey, reminderWindow);
+
 				// try to get user from database
 				UserInfoInternal user = GetUserInternally(username);
 				if (user == null)
@@ -865,6 +902,30 @@ namespace FuseCP.EnterpriseServer
 				if (!SecurityContext.User.IsInRole(SecurityContext.ROLE_ADMINISTRATOR) &&
 					user.Role == UserRole.Administrator)
 					user.Role = UserRole.User;
+
+				if (!SecurityContext.User.IsInRole(SecurityContext.ROLE_ADMINISTRATOR))
+				{
+					// platform-wide support roles are assigned by administrators only
+					if (user.Role == UserRole.PlatformCSR || user.Role == UserRole.PlatformHelpdesk)
+						user.Role = UserRole.User;
+
+					// nobody changes their own role, status or account flags: when the caller edits the
+					// account it is signed in as (directly or as a peer of it), keep what is stored
+					int actorId = SecurityContext.User.UserId;
+					int actorAccountId = SecurityContext.User.IsPeer ? SecurityContext.User.OwnerId : actorId;
+					if (user.UserId == actorId || user.UserId == actorAccountId)
+					{
+						UserInfoInternal stored = GetUserInternally(user.UserId);
+						if (stored != null)
+						{
+							user.RoleId = stored.RoleId;
+							user.StatusId = stored.StatusId;
+							user.LoginStatusId = stored.LoginStatusId;
+							user.IsDemo = stored.IsDemo;
+							user.IsPeer = stored.IsPeer;
+						}
+					}
+				}
 
 				// check integrity when creating a user account
 				if (user.Role == UserRole.User)

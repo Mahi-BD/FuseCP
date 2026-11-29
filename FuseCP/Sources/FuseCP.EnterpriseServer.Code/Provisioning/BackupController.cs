@@ -90,6 +90,9 @@ namespace FuseCP.EnterpriseServer
             accountCheck = SecurityContext.CheckAccount(DemandAccount.IsAdmin);
             if ((serviceId > 0 || serverId > 0) && accountCheck < 0) return accountCheck;
 
+            // a folder on the Enterprise Server host itself is an administrator-only target
+            if (!String.IsNullOrEmpty(storeServerFolder) && accountCheck < 0) return accountCheck;
+
 			if (accountCheck < 0)
 				deleteTempBackup = true;
 
@@ -472,12 +475,15 @@ namespace FuseCP.EnterpriseServer
             int storePackageId, string storePackageBackupPath, string storeServerBackupPath)
         {
             // check demo account
-            int accountCheck = SecurityContext.CheckAccount(DemandAccount.NotDemo);
+            int accountCheck = SecurityContext.CheckAccount(DemandAccount.NotDemo | DemandAccount.IsActive);
             if (accountCheck < 0) return accountCheck;
 
             // check admin account
             accountCheck = SecurityContext.CheckAccount(DemandAccount.IsAdmin);
             if ((serviceId > 0 || serverId > 0) && accountCheck < 0) return accountCheck;
+
+            // a backup file on the Enterprise Server host itself is an administrator-only source
+            if (!String.IsNullOrEmpty(storeServerBackupPath) && accountCheck < 0) return accountCheck;
 
             // check if backup temp folder is available
 			string tempFolder = GetTempBackupFolder();
@@ -522,6 +528,41 @@ namespace FuseCP.EnterpriseServer
 					storePackageId, storePackageBackupPath, storeServerBackupPath);
 			}
         }
+
+		bool IsRestoreItemAllowed(XmlNode itemNode, Type itemType, string itemName, int itemPackageId, int itemServiceId, ResourceGroupInfo group)
+		{
+			if (SecurityContext.CheckAccount(DemandAccount.IsAdmin) >= 0) return true;
+
+			try
+			{
+				// the package must be one the caller has rights on (data layer checks the actor)
+				if (itemPackageId <= 0 || PackageController.GetPackage(itemPackageId) == null) return false;
+
+				// the service must be the one this package really uses for the resource group
+				int packageServiceId = PackageController.GetPackageServiceId(itemPackageId, group.GroupName);
+				if (packageServiceId <= 0 || packageServiceId != itemServiceId) return false;
+
+				// files are only restored into the package's own home folder
+				if (itemType != null && itemType.Name == "HomeFolder")
+				{
+					XmlNode nameNode = itemNode.SelectSingleNode("HomeFolder/Name");
+					string catalogFolder = (nameNode != null ? nameNode.InnerText : "").Trim().TrimEnd('\\', '/');
+					string homeFolder = (FilesController.GetHomeFolder(itemPackageId) ?? "").Trim().TrimEnd('\\', '/');
+					return homeFolder.Length > 0 && String.Equals(catalogFolder, homeFolder, StringComparison.OrdinalIgnoreCase);
+				}
+
+				// a name that already exists on the service must be the caller's own item, not another tenant's
+				if (PackageController.GetServiceItemsCountByNameAndServiceId(itemServiceId, group.GroupName, itemName, itemType) > 0 &&
+					PackageController.GetPackageItemByName(itemPackageId, group.GroupName, itemName, itemType) == null)
+					return false;
+
+				return true;
+			}
+			catch
+			{
+				return false;
+			}
+		}
 
 		public int RestoreInternal(string taskId, int userId, int packageId, int serviceId, int serverId,
 			int storePackageId, string storePackageBackupPath, string storeServerBackupPath)
@@ -693,6 +734,15 @@ namespace FuseCP.EnterpriseServer
 
 								TaskManager.Write(String.Format("Restore {0} '{1}'",
 									itemTypeInfo.DisplayName, itemName));
+
+								// the catalog comes from the archive, so for anyone but an administrator each item
+								// must point at the caller's own hosting space, service and folder
+								if (!IsRestoreItemAllowed(itemNode, itemType, itemName, itemPackageId, itemServiceId, group))
+								{
+									TaskManager.WriteWarning(String.Format("Skipped {0} '{1}': it does not belong to your hosting space.",
+										itemTypeInfo.DisplayName, itemName));
+									continue;
+								}
 
 								try
 								{
